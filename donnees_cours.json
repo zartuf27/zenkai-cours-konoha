@@ -564,6 +564,7 @@
     },
     {
       "id": "reglement_interieur",
+      "archive": true,
       "titre": "Règlement Intérieur de l'Académie",
       "cat": "theorique",
       "mod": "Fondamentaux",
