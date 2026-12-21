@@ -4,8 +4,8 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 582 nodes · 958 edges · 36 communities (34 shown, 1 thin omitted)
-- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 174 edges (avg confidence: 0.86)
+- 587 nodes · 973 edges · 36 communities (34 shown, 1 thin omitted)
+- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 175 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
@@ -53,8 +53,8 @@
 ## God Nodes (most connected - your core abstractions)
 1. `Architecture du HTML` - 23 edges
 2. `Cours — Information & Communication en mission` - 20 edges
-3. `const D` - 18 edges
-4. `Histoire du Village de Konoha` - 17 edges
+3. `Histoire du Village de Konoha` - 19 edges
+4. `const D` - 18 edges
 5. `applySenseiName()` - 16 edges
 6. `CONTENU` - 15 edges
 7. `SENSEI_QUOTES` - 15 edges
@@ -138,8 +138,8 @@ Cohesion: 0.05
 Nodes (53): Adaptation du contenu par personnalité + nature + spécialisation, Architecture du HTML, Clé S.c — checkboxes de progression, Clé S.sensei — champs du profil sensei, Compteur « Cours donné » (+1 / Proposé / −1), const ONBOARD_FINAL — mots de fin du tuto par type, const SENSEI_TYPES — 16 types (icône, nom, couleur), const SIDEBAR_LABELS — labels sidebar par type (16 × 10) (+45 more)
 
 ### Community 9 - "Histoire du Village de Konoha"
-Cohesion: 0.26
-Nodes (12): Clan Akimichi, Clan Hyuga, Clan Nara, Clan Senju, Clan Uchiha, Hashirama Senju (Premier Hokage), Madara Uchiha, Tobirama Senju (Second Hokage) (+4 more)
+Cohesion: 0.2
+Nodes (18): La Bibliothèque du Savoir (Yaïko Okira), Chroniques de Konoha — Tomes I à IV, Clan Akimichi, Clan Hyuga, Clan Nara, Clan Senju, Clan Uchiha, Hashirama Senju (Premier Hokage), Madara Uchiha, Tobirama Senju (Second Hokage) (+5 more)
 
 ### Community 10 - "Documentation du projet"
 Cohesion: 0.14

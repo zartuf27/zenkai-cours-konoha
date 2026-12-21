@@ -29,7 +29,7 @@ Déploiement auto en ~1 min. Chaque prof ouvre le même lien, son profil/progres
 ## Structure du dossier
 
 ```
-gestion_cours_zenkai.html  — App principale (~11200 lignes, tout-en-un)
+gestion_cours_zenkai.html  — App principale (~11700 lignes, tout-en-un)
 index.html                 — Redirection de la racine du site vers l'app (évite le 404)
 tools/verifier.mjs         — Vérificateur (syntaxe, cohérence, HRP, sync, test navigateur)
 package.json               — Dépendances des outils uniquement (jsdom) — l'app n'en a aucune
@@ -75,9 +75,9 @@ Regroupement d'affichage : dans `D.cours[]`, il n'y a que **9 modules** (voir Ic
 
 ### Parcours par grade (cours obligatoires avant examen)
 
-Annonce de la Direction de l'Académie (décembre 2026). La constante `PARCOURS` liste les cours par passage (Genin, Genin Confirmé, Chūnin) et `renderParcours()` les affiche sur le Dashboard ; `passageRequis(c)` ajoute la mention « 🎓 Obligatoire » sur la page d'un cours. Les techniques de nature et de combat du rang visé (Genin = D, Genin Confirmé = C) sont résolues selon la nature et la voie du sensei. `dispo: 'next'` = à partir de l'année prochaine ; tout le reste (techniques comprises) est obligatoire dès maintenant (confirmé par l'utilisateur le 21/12). La page Cours regroupe ces cours dans leur propre catégorie « 🎓 Obligatoire — Passage X » (et le filtre Catégorie « Obligatoire ») ; ils quittent alors leur module. Les supports Mudras, Règles d'Or (hiérarchie), Volonté du Feu et Nindo ont un bloc « Complément » tiré des livres. Mise à jour de l'annonce (21/12) : les listes Genin Confirmé (Chroniques Tomes I à IV, Arsenal, Simulation de bataille) et Chūnin (Arts Ninja II, Art du Commandement, Spécialisations) remplacent les anciennes ; les techniques de nature et de combat du rang visé restent obligatoires. Le Règlement intérieur est archivé (`archive:true`) : hors des listes, visible seulement dans la catégorie 🗄️ Archive en bas de la page Cours. Les quatre tomes des Chroniques sont obligatoires (précision de l'utilisateur le 21/12).
+Annonce de la Direction de l'Académie (décembre 2026). La constante `PARCOURS` liste les cours par passage (Genin, Genin Confirmé, Chūnin) et `renderParcours()` les affiche sur le Dashboard ; `passageRequis(c)` ajoute la mention « 🎓 Obligatoire » sur la page d'un cours. Les techniques de nature et de combat du rang visé (Genin = D, Genin Confirmé = C) sont résolues selon la nature et la voie du sensei. Tout (techniques comprises) est obligatoire dès maintenant (confirmé par l'utilisateur le 21/12) ; les mécanismes `dispo:'next'` (« année prochaine ») et `tousStyles` ne servaient plus et ont été retirés du code le 21/12. La page Cours regroupe ces cours dans leur propre catégorie « 🎓 Obligatoire — Passage X » (et le filtre Catégorie « Obligatoire ») ; ils quittent alors leur module. Les supports Mudras, Règles d'Or (hiérarchie), Volonté du Feu et Nindo ont un bloc « Complément » tiré des livres. Mise à jour de l'annonce (21/12) : les listes Genin Confirmé (Chroniques Tomes I à IV, Arsenal, Simulation de bataille) et Chūnin (Arts Ninja II, Art du Commandement, Spécialisations) remplacent les anciennes ; les techniques de nature et de combat du rang visé restent obligatoires. Le Règlement intérieur est archivé (`archive:true`) : hors des listes, visible seulement dans la catégorie 🗄️ Archive en bas de la page Cours. Les quatre tomes des Chroniques sont obligatoires (précision de l'utilisateur le 21/12).
 
-Les 12 cours tirés des livres viennent de la bibliothèque « La Bibliothèque du Savoir » (https://claude.ai/artifact/SB5qdmyKacHKdHo2teF7Yw, auteur Yaïko Okira) : support condensé, **sans** les épreuves ni leurs réponses. Les Tomes II à IV ont été lus dans le navigateur (le texte de la bibliothèque n'est pas récupérable par requête) ; l'adresse suivie de `#livre-chro1-page-N` (`chro2`, `chro3`, `chroniques4`) ouvre un livre à la page voulue.
+Les 12 cours tirés des livres viennent de la bibliothèque « La Bibliothèque du Savoir » (https://claude.ai/artifact/SB5qdmyKacHKdHo2teF7Yw, auteur Yaïko Okira) : support condensé, **sans** les épreuves ni leurs réponses. Les Tomes II à IV ont été lus dans le navigateur (le texte de la bibliothèque n'est pas récupérable par requête) ; l'adresse suivie de `#livre-chro1-page-N` (`chro2`, `chro3`, `chroniques4`) ouvre un livre à la page voulue (`-page-0` : la page de titre). Titres des tomes : I, L'Ère des Fondateurs ; II, L'Ère de la Paix Brisée ; III, L'Ère du Sang et de la Reconstruction ; IV, L'Ère des Chapeaux Contestés. Les cinq cours (Tomes I à IV et Histoire de Konoha) ont été relus phrase par phrase contre la bibliothèque le 21/12.
 
 ## Architecture du HTML
 
@@ -120,7 +120,7 @@ Navigation : `VIEWS[]` → `buildSidebar()` → `nav(viewId)` → `render()` →
 
 Sage 🍃, Implacable 🗡️, Guerrier 🔥, Bienveillant 🌸, Énigmatique 🌙, Stratège ♟️, Vétéran 🩸, Grand Frère 🤝, Provocateur 😏, Ermite 🐸, Ombre 🦇, Noble 👑, Rebelle 💢, Mentor spirituel 📿, Chasseur 🐺, Manipulateur 🎭
 
-Chaque type : 1 citation par entrée de `SENSEI_QUOTES` (59 entrées : 54 cours + 5 fallbacks `_<nature>`, soit 16 × 59 = 944) + greeting dashboard + animation avatar spécifique.
+Chaque type : 1 citation par entrée de `SENSEI_QUOTES` (62 entrées : 57 cours + 5 fallbacks `_<nature>`, soit 16 × 62 = 992) + greeting dashboard + animation avatar spécifique.
 
 Les **16 types** personnalisent les **12 onglets** de la sidebar (`SIDEBAR_LABELS`). Chaque type a un vocabulaire complet adapté à sa personnalité (HRP assumé) :
 - Sage : "Enseignements", "Méditation du mois", "Chroniques"
@@ -155,7 +155,7 @@ Affecte : header, SVG, sidebar, progress bars, boutons, badges, stat cards, fond
 ### Système de citations (encouragements de fin de cours)
 
 Chaque citation combine **type de personnalité + nature de chakra** :
-1. `SENSEI_QUOTES[coursId][type]` — phrase de personnalité (59 entrées × 16 types = 944)
+1. `SENSEI_QUOTES[coursId][type]` — phrase de personnalité (62 entrées × 16 types = 992)
 2. `NATURE_CLOSING[nature][module]` — closing line nature (5 × 9 = 45 entrées)
 3. Si `S.sensei.signature` est rempli → override tout par cette phrase unique
 
@@ -206,8 +206,8 @@ Le bouton **📋 Copier pour les élèves** est positionné en haut du cours (ap
 
 Le contenu des cours s'adapte dynamiquement sur 3 axes, injectés après le titre via `applySenseiName()` :
 
-1. **`COURS_FLAVOR[coursId].intro[type]`** — Intro personnalisée par type de sensei (16 variantes × 59 entrées = 944 textes). Ton, vocabulaire, métaphores adaptés à la personnalité.
-2. **`COURS_FLAVOR[coursId].nature[nature]`** — Anecdote/métaphore reliant le thème du cours à l'élément du sensei (5 variantes × 59 entrées = 295 textes).
+1. **`COURS_FLAVOR[coursId].intro[type]`** — Intro personnalisée par type de sensei (16 variantes × 62 entrées = 992 textes). Ton, vocabulaire, métaphores adaptés à la personnalité.
+2. **`COURS_FLAVOR[coursId].nature[nature]`** — Anecdote/métaphore reliant le thème du cours à l'élément du sensei (5 variantes × 62 entrées = 310 textes).
 3. **`SPEC_FLAVOR[coursId][spec/lame]`** — Touche combat adaptée à la spécialisation Taijutsu ou Kenjutsu + type de lame (5 variantes × 18 cours = 90 textes).
 
 Logique de sélection `SPEC_FLAVOR` :
@@ -292,7 +292,7 @@ Sur chaque page de cours détaillé :
 Flow en 2 phases :
 1. **Pop-up d'accueil** → redirige vers la page Sensei pour configurer le profil
 2. **Guide des onglets** — lancé via le bouton "✅ Profil configuré — Découvrir l'app"
-   - 8 étapes (Dashboard, Cours, Notes de cours, Mudras, Natures, Annonces, Bilan, Historique)
+   - 9 étapes (Dashboard, Cours, Notes de cours, Cours obligatoires, Mudras, Natures, Annonces, Bilan, Historique)
    - Descriptions **personnalisées par type** (`TOUR_TIPS_TYPED`) : 8 types ont des textes uniques
    - Mot de fin personnalisé par type + nature + prénom (`ONBOARD_FINAL`)
    - Sons : tick au clic (`playClick`), accord Do-Mi-Sol en fin (`playSuccess`)
@@ -303,7 +303,7 @@ Le flag `zenkai_onboarded` dans localStorage empêche de relancer le tuto. Bouto
 ### Graphify — Mémoire structurelle
 
 Le projet utilise **Graphify** comme carte contextuelle et mémoire structurelle. Fichiers dans `graphify-out/` :
-- `graph.json` — graphe du projet (582 nœuds, 958 arêtes, 36 communautés nommées, 0 nœud orphelin)
+- `graph.json` — graphe du projet (587 nœuds, 973 arêtes, 36 communautés nommées, 0 nœud orphelin)
 - `graph.html` — visualisation interactive
 - `GRAPH_REPORT.md` — rapport d'analyse (hubs, communautés, gaps)
 - `converted/*.md` — sources .docx converties (contenu original des cours)
@@ -314,8 +314,8 @@ Le projet utilise **Graphify** comme carte contextuelle et mémoire structurelle
 **Hubs principaux** (nœuds les plus connectés) :
 - Architecture du HTML (23 edges) — cœur technique
 - Information & Communication en mission (20) — le cours le plus relié du corpus
+- Histoire du Village de Konoha (19) — lore fondamental, relié aux Chroniques et à la Bibliothèque du Savoir
 - `const D` (18) — objet de données principal
-- Histoire du Village de Konoha (17) — lore fondamental
 - `applySenseiName()` (16) et `render()` (15) — cœur de la personnalisation et du rendu
 - `CONTENU`, `SENSEI_QUOTES` (15), `COURS_FLAVOR`, `NOTES_PROF` (14) — les données de chaque cours
 
@@ -390,13 +390,13 @@ L'overlay porte l'id `presentationOverlay` : c'est par cet id que le raccourci �
 | Constante | Contenu |
 |-----------|---------|
 | `const D` | Objet principal : meta, rangs, mudras, natures, kekkei, armes, cours[] |
-| `const COURS_FLAVOR` | Intros personnalité + anecdotes nature par cours (59 entrées × 21 variantes) |
+| `const COURS_FLAVOR` | Intros personnalité + anecdotes nature par cours (62 entrées × 21 variantes) |
 | `const SPEC_FLAVOR` | Anecdotes spécialisation combat par cours (18 cours × 5 variantes) |
-| `const RESUME` | Bullet points "À retenir" par cours théorique (17 entrées) |
+| `const RESUME` | Bullet points "À retenir" par cours théorique (34 entrées) |
 | `const CONTENU` | Guides oraux (HTML) par cours ID |
 | `const INTERACTIF` | Blocs interactifs (Nindo uniquement) |
 | `const NOTES_PROF` | Notes pour les élèves (copy + html) — bouton « Copier pour les élèves » |
-| `const SENSEI_QUOTES` | Citations par cours × 16 types (59 entrées × 16 = 944) |
+| `const SENSEI_QUOTES` | Citations par cours × 16 types (62 entrées × 16 = 992) |
 | `const SENSEI_TYPES` | 16 types (icône, nom, description, couleur) |
 | `const COPIE_PERSO` | Phrases du texte à copier propres à un cours, par type (16 variantes ; `shizen_sosen` : offrande et purification ; les trois voies de la lame : consigne d'exercices) |
 | `const FILET_NATURE` | Phrase du dernier exercice des voies de la lame, par nature (`[[FILET]]`) |
@@ -407,7 +407,7 @@ L'overlay porte l'id `presentationOverlay` : c'est par cet id que le raccourci �
 | `const NATURE_PARTICLES` | Emojis par nature pour particules |
 | `const ONBOARD_FINAL` | Mots de fin du tuto par type (16 entrées) |
 | `const TOUR_TIPS_TYPED` | Descriptions d'onglets par type (8 types × 5 onglets) |
-| `const SIDEBAR_TIPS` | Descriptions d'onglets génériques (11 vues) |
+| `const SIDEBAR_TIPS` | Descriptions d'onglets génériques (12 entrées) |
 | `const SIDEBAR_LABELS` | Labels sidebar personnalisés par type (16 types × 12 onglets) |
 
 ### Persistence (localStorage clé `zenkai_v2`)
@@ -453,7 +453,7 @@ Pour mettre à jour le cache PWA : incrémenter la version dans `sw.js` (ex: `ze
 | QR Code | `generateQR()`, auto-restore via hash URL `#restore=` |
 | PDF | `exportPDF()` (html2canvas + jsPDF) |
 | Confetti | `celebrate()` — déclenché quand un cours atteint 100% |
-| Raccourcis | 1-9 = onglets, Échap = retour/fermer, P = présentation |
+| Raccourcis | 1-9 = les neuf premiers onglets de la barre latérale (dans l'ordre de `VIEWS`), 0 = le dixième, Échap = retour/fermer, P = présentation |
 
 ### Procédure pour ajouter un cours
 
@@ -523,7 +523,7 @@ node tools/verifier.mjs
 | Redites | une phrase longue partagée par deux supports oraux (hors fallback de nature) |
 | Synchronisation | HTML et `donnees_cours.json` : nombre, ordre et contenu |
 | Chargement | un script externe revenu dans le `<head>`, une empreinte SRI manquante, un `@import` CSS |
-| Test navigateur | l'app chargée dans un DOM simulé : 11 vues et tous les cours visibles rendus sans erreur |
+| Test navigateur | l'app chargée dans un DOM simulé : 12 vues et tous les cours visibles rendus sans erreur |
 
 **Le hook le déclenche tout seul.** `.claude/settings.json` déclare un `PostToolUse` sur `Edit|Write` qui lance `node tools/verifier.mjs --hook` : le vérificateur lit le JSON de l'appel sur stdin, ne fait rien si le fichier touché n'est ni l'app ni ses données, et sort en code 2 si quelque chose casse — l'erreur remonte alors immédiatement. Silencieux quand tout va bien. Environ 1,4 s.
 
