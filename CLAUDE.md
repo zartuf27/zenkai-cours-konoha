@@ -51,7 +51,7 @@ graphify-out/              — Graphe contextuel Graphify (graph.json, rapport, 
 .claude/skills/            — Skills projet versionnées (zenkai-cours : procédure d'ajout d'un cours)
 ```
 
-## Les 65 cours (par module)
+## Les 69 cours (par module)
 
 Regroupement d'affichage : dans `D.cours[]`, il n'y a que **9 modules** (voir Icônes). Les 20 techniques de nature sont toutes dans `Ninjutsu`, le Genjutsu dans `Combat`, et les 4 autres cours en attente dans `Tactique`, Shizen to Sosen no Michi (en attente lui aussi) dans son propre module `Traditions`.
 
@@ -60,7 +60,7 @@ Regroupement d'affichage : dans `D.cours[]`, il n'y a que **9 modules** (voir Ic
 | Fondamentaux | Règles d'Or, Nindo, Volonté du Feu, Histoire de Konoha, Chroniques de Konoha — Tome I, Règlement Intérieur |
 | Traditions | Shizen to Sosen no Michi |
 | Chakra | Décomposition du Chakra, Mudras, Nature de Chakra |
-| Combat | L'Arsenal du Shinobi — Tome I, Les Arts Ninja — Tomes I et II, Théorie Taijutsu, Armes Ninja, Kenjutsu — Initiation, Kenjutsu — Lame Simple, Lame Pénétrante, Ruée Acérée, Kenjutsu — Lame Double (Nitōryū) |
+| Combat | L'Arsenal du Shinobi — Tome I, Les Arts Ninja — Tomes I et II, Théorie Taijutsu, Armes Ninja, Kenjutsu — Initiation, Kenjutsu — Lame Simple, Lame Pénétrante, Ruée Acérée, Kenjutsu — Lame Double (Nitōryū), 4 cours du Kenseikan (en attente) |
 | Taijutsu | La Bourrasque Ardente, Pied de l'Aube |
 | Ninjutsu | Saut de Chakra, Analyse et Combat par Nature, Permutation |
 | Ninjutsu Raiton | Rayon Instantané, Boule Fulgurante, Ruée Foudroyante, Zone Fulgurante |
@@ -119,7 +119,7 @@ Navigation : `VIEWS[]` → `buildSidebar()` → `nav(viewId)` → `render()` →
 
 Sage 🍃, Implacable 🗡️, Guerrier 🔥, Bienveillant 🌸, Énigmatique 🌙, Stratège ♟️, Vétéran 🩸, Grand Frère 🤝, Provocateur 😏, Ermite 🐸, Ombre 🦇, Noble 👑, Rebelle 💢, Mentor spirituel 📿, Chasseur 🐺, Manipulateur 🎭
 
-Chaque type : 1 citation par entrée de `SENSEI_QUOTES` (54 entrées : 49 cours + 5 fallbacks `_<nature>`, soit 16 × 54 = 864) + greeting dashboard + animation avatar spécifique.
+Chaque type : 1 citation par entrée de `SENSEI_QUOTES` (58 entrées : 53 cours + 5 fallbacks `_<nature>`, soit 16 × 58 = 928) + greeting dashboard + animation avatar spécifique.
 
 Les **16 types** personnalisent les **11 onglets** de la sidebar (`SIDEBAR_LABELS`). Chaque type a un vocabulaire complet adapté à sa personnalité (HRP assumé) :
 - Sage : "Enseignements", "Méditation du mois", "Chroniques"
@@ -154,7 +154,7 @@ Affecte : header, SVG, sidebar, progress bars, boutons, badges, stat cards, fond
 ### Système de citations (encouragements de fin de cours)
 
 Chaque citation combine **type de personnalité + nature de chakra** :
-1. `SENSEI_QUOTES[coursId][type]` — phrase de personnalité (54 entrées × 16 types = 864)
+1. `SENSEI_QUOTES[coursId][type]` — phrase de personnalité (58 entrées × 16 types = 928)
 2. `NATURE_CLOSING[nature][module]` — closing line nature (5 × 9 = 45 entrées)
 3. Si `S.sensei.signature` est rempli → override tout par cette phrase unique
 
@@ -205,9 +205,9 @@ Le bouton **📋 Copier pour les élèves** est positionné en haut du cours (ap
 
 Le contenu des cours s'adapte dynamiquement sur 3 axes, injectés après le titre via `applySenseiName()` :
 
-1. **`COURS_FLAVOR[coursId].intro[type]`** — Intro personnalisée par type de sensei (16 variantes × 54 entrées = 864 textes). Ton, vocabulaire, métaphores adaptés à la personnalité.
-2. **`COURS_FLAVOR[coursId].nature[nature]`** — Anecdote/métaphore reliant le thème du cours à l'élément du sensei (5 variantes × 54 entrées = 270 textes).
-3. **`SPEC_FLAVOR[coursId][spec/lame]`** — Touche combat adaptée à la spécialisation Taijutsu ou Kenjutsu + type de lame (5 variantes × 14 cours = 70 textes).
+1. **`COURS_FLAVOR[coursId].intro[type]`** — Intro personnalisée par type de sensei (16 variantes × 58 entrées = 928 textes). Ton, vocabulaire, métaphores adaptés à la personnalité.
+2. **`COURS_FLAVOR[coursId].nature[nature]`** — Anecdote/métaphore reliant le thème du cours à l'élément du sensei (5 variantes × 58 entrées = 290 textes).
+3. **`SPEC_FLAVOR[coursId][spec/lame]`** — Touche combat adaptée à la spécialisation Taijutsu ou Kenjutsu + type de lame (5 variantes × 18 cours = 90 textes).
 
 Logique de sélection `SPEC_FLAVOR` :
 - Sensei Taijutsu → variante `taijutsu`
@@ -216,7 +216,7 @@ Logique de sélection `SPEC_FLAVOR` :
 
 Affichage : blocs CSS `.flavor-intro` (bordure skin, italique) et `.flavor-nature` (fond teinté, icône nature/spec).
 
-**Couverture** : les 65 cours ont des marqueurs personnalisés — soit une entrée propre dans `COURS_FLAVOR` (49 entrées, dont les 4 techniques Futon, + 5 fallbacks `_<nature>`), soit le fallback `_<nature>` pour les 16 autres techniques de nature. Tout nouveau cours doit maintenir cette couverture : 16 intros + 5 natures, sans exception.
+**Couverture** : les 69 cours ont des marqueurs personnalisés — soit une entrée propre dans `COURS_FLAVOR` (53 entrées, dont les 4 techniques Futon, + 5 fallbacks `_<nature>`), soit le fallback `_<nature>` pour les 16 autres techniques de nature. Tout nouveau cours doit maintenir cette couverture : 16 intros + 5 natures, sans exception.
 
 ### Cours Kenjutsu (structure modulaire par type de lame)
 
@@ -263,6 +263,14 @@ Un cours peut porter `validated: false` dans `D.cours[]`. Il reste **jouable** m
 | La Chasse au Sensei | Tactique | Apprenti Genin | interne |
 | Information & Communication en mission | Tactique | Genin | Yaïko Okira |
 | Shizen to Sosen no Michi | Traditions | Tous grades | Eraku Morikawa |
+| Kenjutsu — La lame et le chakra | Combat | Genin | Kenseikan |
+| Kenjutsu — Les fondamentaux | Combat | Genin | Kenseikan |
+| Kenjutsu — L'histoire du Bushidō | Combat | Genin | Kenseikan |
+| Kenjutsu — Le Kakurē Bushidō (Voie Radicale) | Combat | Genin | Kenseikan |
+
+Ces 4 cours ont un passage propre à la lame du sensei : `LAME_PERSO[id][simple|double|lourde]` (`oral`, `copie`, `notes`), inséré par `applySenseiName()` aux marqueurs `[[LAME_ORAL]]`, `[[LAME_COPIE]]`, `[[LAME_NOTES]]` ; marqueurs effacés si la lame n'est pas renseignée.
+
+Les 4 cours `kensei_*` (captures `NEWS/` du 18/12) sont réservés aux sensei Kenjutsu quelle que soit leur lame (`COURS_SPEC`, pas de `COURS_LAME`) et ne sont pas obligatoires. Les huit vertus renvoient à l'Initiation. Dans la Voie Radicale, les annotations « hors doctrine » (Règles d'Or prioritaires, vaincu capturé et remis aux autorités) sont voulues : ne pas les retirer.
 
 **`etudeSeule: true`** (aujourd'hui `shizen_sosen` seulement) va plus loin : le cours n'apparaît **que** dans cette page. `COURS_LISTES` (= `D.cours` sans ces cours) alimente la barre latérale, le dashboard, la page Cours, les annonces et l'historique ; le module Traditions, qui n'a pas d'autre cours, n'y figure donc pas pour l'instant. Pour valider ce cours, retirer `validated` **et** `etudeSeule`, dans le HTML et dans `donnees_cours.json`.
 
@@ -292,7 +300,7 @@ Le flag `zenkai_onboarded` dans localStorage empêche de relancer le tuto. Bouto
 ### Graphify — Mémoire structurelle
 
 Le projet utilise **Graphify** comme carte contextuelle et mémoire structurelle. Fichiers dans `graphify-out/` :
-- `graph.json` — graphe du projet (576 nœuds, 946 arêtes, 36 communautés nommées, 0 nœud orphelin)
+- `graph.json` — graphe du projet (577 nœuds, 948 arêtes, 36 communautés nommées, 0 nœud orphelin)
 - `graph.html` — visualisation interactive
 - `GRAPH_REPORT.md` — rapport d'analyse (hubs, communautés, gaps)
 - `converted/*.md` — sources .docx converties (contenu original des cours)
@@ -379,13 +387,13 @@ L'overlay porte l'id `presentationOverlay` : c'est par cet id que le raccourci �
 | Constante | Contenu |
 |-----------|---------|
 | `const D` | Objet principal : meta, rangs, mudras, natures, kekkei, armes, cours[] |
-| `const COURS_FLAVOR` | Intros personnalité + anecdotes nature par cours (54 entrées × 21 variantes) |
-| `const SPEC_FLAVOR` | Anecdotes spécialisation combat par cours (14 cours × 5 variantes) |
+| `const COURS_FLAVOR` | Intros personnalité + anecdotes nature par cours (58 entrées × 21 variantes) |
+| `const SPEC_FLAVOR` | Anecdotes spécialisation combat par cours (18 cours × 5 variantes) |
 | `const RESUME` | Bullet points "À retenir" par cours théorique (17 entrées) |
 | `const CONTENU` | Guides oraux (HTML) par cours ID |
 | `const INTERACTIF` | Blocs interactifs (Nindo uniquement) |
 | `const NOTES_PROF` | Notes pour les élèves (copy + html) — bouton « Copier pour les élèves » |
-| `const SENSEI_QUOTES` | Citations par cours × 16 types (54 entrées × 16 = 864) |
+| `const SENSEI_QUOTES` | Citations par cours × 16 types (58 entrées × 16 = 928) |
 | `const SENSEI_TYPES` | 16 types (icône, nom, description, couleur) |
 | `const COPIE_PERSO` | Phrases du texte à copier propres à un cours, par type (16 variantes ; aujourd'hui `shizen_sosen` : offrande et purification) |
 | `const NATURE_CLOSING` | Phrases clôture par nature × module (5 × 9) |

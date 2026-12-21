@@ -1683,6 +1683,301 @@
       ]
     },
     {
+      "id": "kensei_lame_chakra",
+      "titre": "Kenjutsu — La lame et le chakra",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Kenseikan",
+      "desc": "Les parties de la lame, le chakra dans l'arme, les trois piliers, les six coupes et les notions du Kenseikan.",
+      "techs": [
+        {
+          "id": "kensei_lame_chakra_parties",
+          "nom": "Les parties de la lame",
+          "desc": "Tsuka, Tsuba, Kisaki, Muné, Saya et Ha.",
+          "type": "connaissance",
+          "etapes": [
+            "Montrer chaque partie sur une arme",
+            "Faire nommer les parties par les élèves"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_lame_chakra_chakra",
+          "nom": "La lame et le chakra",
+          "desc": "Prolonger l'énergie vitale à travers l'arme, sans négliger la force physique.",
+          "type": "connaissance",
+          "etapes": [
+            "Expliquer l’apport du chakra",
+            "Donner l’exemple du bâton de bois",
+            "Rappeler la place de la force physique"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_lame_chakra_piliers",
+          "nom": "Les trois piliers",
+          "desc": "Maai, Yoshi et Asujin.",
+          "type": "connaissance",
+          "etapes": [
+            "Définir les trois piliers",
+            "Les illustrer arme au fourreau"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_lame_chakra_coupes",
+          "nom": "Les six coupes",
+          "desc": "Men-giri, Kesa-giri, Giyaku Kesa, Yoko-giri, Do-giri et Tsuki.",
+          "type": "connaissance",
+          "etapes": [
+            "Montrer chaque coupe lentement",
+            "Faire reproduire dans le vide"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_lame_chakra_notions",
+          "nom": "Ippon, Kenshō, Haïku",
+          "desc": "Le coup décisif, la clarté d’esprit et le poème de l’épéiste.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter les trois notions",
+            "Faire composer un Haïku en 7-5-7",
+            "Évoquer l’arrogance du débutant"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ],
+      "validated": false
+    },
+    {
+      "id": "kensei_fondamentaux",
+      "titre": "Kenjutsu — Les fondamentaux",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Kenseikan",
+      "desc": "Connaître son arme et travailler les neuf fondamentaux : première fondation du Kenseikan.",
+      "techs": [
+        {
+          "id": "kensei_fondamentaux_arme",
+          "nom": "La connaissance de son arme",
+          "desc": "Poids, longueur, équilibre, inertie, portée : forces et faiblesses.",
+          "type": "connaissance",
+          "etapes": [
+            "Faire observer chaque caractéristique",
+            "Faire nommer une force et une faiblesse"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_fondamentaux_corps",
+          "nom": "Posture, prise, déplacement",
+          "desc": "La base physique de l’épéiste.",
+          "type": "connaissance",
+          "etapes": [
+            "Corriger les appuis",
+            "Vérifier la prise",
+            "Travailler le déplacement"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_fondamentaux_espace",
+          "nom": "Distance, précision, défense",
+          "desc": "Comprendre l’espace, ajuster le geste, se préserver.",
+          "type": "connaissance",
+          "etapes": [
+            "Exercice à deux sans contact",
+            "Vérifier la justesse des gestes"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_fondamentaux_tempo",
+          "nom": "Rythme, observation, contrôle",
+          "desc": "Tempo, lecture de l’environnement, maîtrise de soi.",
+          "type": "connaissance",
+          "etapes": [
+            "Varier le tempo",
+            "Faire décrire les lieux",
+            "Parler de la peur et de la colère"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_fondamentaux_autres",
+          "nom": "Compléments",
+          "desc": "Économie du mouvement, respiration, garde, peur et colère.",
+          "type": "connaissance",
+          "etapes": [
+            "Les rappeler pendant les exercices"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ],
+      "validated": false
+    },
+    {
+      "id": "kensei_bushido",
+      "titre": "Kenjutsu — L'histoire du Bushidō",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Kenseikan",
+      "desc": "Origines au Pays du Fer, clan Shinmen, Livre des Sauveurs, Shura et conflits entre vertus.",
+      "techs": [
+        {
+          "id": "kensei_bushido_origines",
+          "nom": "Les origines",
+          "desc": "Le Pays du Fer, ses samouraïs et le clan Shinmen.",
+          "type": "connaissance",
+          "etapes": [
+            "Raconter la naissance du Bushidō",
+            "Expliquer la responsabilité de celui qui manie la lame"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_bushido_livre",
+          "nom": "Le Livre des Sauveurs",
+          "desc": "Un guide de vie à comprendre et à éprouver.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter le livre",
+            "Faire relier un enseignement à une expérience"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_bushido_shura",
+          "nom": "Le Shura",
+          "desc": "La corruption intérieure et la perte de soi.",
+          "type": "connaissance",
+          "etapes": [
+            "Définir le Shura",
+            "Citer ce qui le fait apparaître"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_bushido_pratique",
+          "nom": "La pratique du Bushidō",
+          "desc": "Les huit vertus comme rempart, avant, pendant et après le combat.",
+          "type": "connaissance",
+          "etapes": [
+            "Rappeler les huit vertus",
+            "Dérouler les trois moments",
+            "Poser la question du guerrier"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_bushido_conflit",
+          "nom": "Le conflit entre les vertus",
+          "desc": "Devoir contre justice, mission contre camarade.",
+          "type": "connaissance",
+          "etapes": [
+            "Mener un débat",
+            "Faire assumer une décision"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ],
+      "validated": false
+    },
+    {
+      "id": "kensei_kakure",
+      "titre": "Kenjutsu — Le Kakurē Bushidō (Voie Radicale)",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Kenseikan",
+      "desc": "La doctrine radicale du clan Kuroda, à connaître et à discuter, avec ses limites et celles du village.",
+      "techs": [
+        {
+          "id": "kensei_kakure_origine",
+          "nom": "Origine et cadre",
+          "desc": "Doctrine du clan Kuroda, pour les situations extrêmes, sous les Règles d’Or.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter le clan Kuroda",
+            "Poser les limites du village avant de commencer"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_kakure_survie",
+          "nom": "Mort ou honneur, sang et mots",
+          "desc": "Survivre pour poursuivre ; une parole n’appelle pas la lame.",
+          "type": "connaissance",
+          "etapes": [
+            "Expliquer le repli",
+            "Distinguer paroles et actes"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_kakure_coeur",
+          "nom": "Le cœur de glace",
+          "desc": "Reconnaître et maîtriser ses émotions.",
+          "type": "connaissance",
+          "etapes": [
+            "Faire nommer une émotion et ce qu’elle pousse à faire"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_kakure_vaincu",
+          "nom": "Le sort du vaincu",
+          "desc": "La responsabilité du vainqueur et la règle de capture.",
+          "type": "connaissance",
+          "etapes": [
+            "Exposer la doctrine",
+            "Rappeler la règle du village"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "kensei_kakure_limites",
+          "nom": "Vaincre et savoir s’arrêter",
+          "desc": "Ruse, repli, conséquences et Shura.",
+          "type": "connaissance",
+          "etapes": [
+            "Débattre des limites",
+            "Poser la question finale"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ],
+      "validated": false
+    },
+    {
       "id": "infiltration",
       "titre": "Infiltration",
       "cat": "theorique",
