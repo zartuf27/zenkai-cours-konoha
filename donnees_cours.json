@@ -1695,7 +1695,7 @@
         {
           "id": "kensei_lame_chakra_parties",
           "nom": "Les parties de la lame",
-          "desc": "Tsuka, Tsuba, Kisaki, Muné, Saya et Ha.",
+          "desc": "Tsuka, Tsuba, Kissaki, Muné, Saya et Ha.",
           "type": "connaissance",
           "etapes": [
             "Montrer chaque partie sur une arme",
@@ -2183,7 +2183,7 @@
           "desc": "Offensive surprise. Comble l'espace, ouverture d'enchaînement.",
           "type": "taijutsu",
           "etapes": [
-            "Démonstration HG",
+            "Démonstration par un gradé",
             "Exécution",
             "Application offensive surprise"
           ],
@@ -2606,7 +2606,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Ruée de foudre libérée au sol. La ligne persiste et foudroie quiconque la traverse.",
       "techs": [
@@ -2619,7 +2619,7 @@
             "Composer les mudras",
             "Libérer le chakra au sol",
             "Diriger la ruée vers la cible",
-            "La ligne persiste et inflige des dégâts"
+            "La ligne persiste et blesse qui la touche"
           ],
           "mudras": [
             "singe",
@@ -2636,7 +2636,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Champ électrique circulaire libéré au sol tout autour du shinobi.",
       "techs": [
@@ -2724,7 +2724,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Trois boules de feu emmagasinées, à cracher à volonté dans un laps de temps.",
       "techs": [
@@ -2754,7 +2754,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Boule de feu combinée à un lancé de shurikens pour créer une pluie ardente.",
       "techs": [
@@ -2844,7 +2844,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Trois petites boules de vent comprimé projetées simultanément. Version avancée de la Spirale de Vent.",
       "techs": [
@@ -2876,7 +2876,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Grande sphère de vent comprimé projetée vers l'avant. Son onde de choc repousse la cible et crée la distance.",
       "techs": [
@@ -2966,7 +2966,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Bulles d'eau expulsées depuis la bouche. Explosent à l'impact sur la cible.",
       "techs": [
@@ -2979,7 +2979,7 @@
             "Composer les mudras",
             "Concentrer le chakra dans la bouche",
             "Expulser les bulles",
-            "Les bulles infligent des dégâts au contact"
+            "Les bulles blessent au contact"
           ],
           "mudras": [
             "chien",
@@ -2996,7 +2996,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Prison d'eau enfermant la cible dans une sphère aqueuse. Le shinobi doit maintenir la technique.",
       "techs": [
@@ -3084,7 +3084,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Le sol devient mouvant et instable sous les pieds de l'adversaire, le déséquilibrant.",
       "techs": [
@@ -3114,7 +3114,7 @@
       "cat": "pratique",
       "mod": "Ninjutsu",
       "rang": "Genin Confirmé",
-      "cible": "Genin+",
+      "cible": "Genin Confirmé+",
       "auteur": null,
       "desc": "Prison de roche jaillissant autour de la cible. Le shinobi doit maintenir la technique.",
       "techs": [
