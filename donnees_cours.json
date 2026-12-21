@@ -668,7 +668,7 @@
       "auteur": "Eraku Morikawa",
       "validated": false,
       "etudeSeule": true,
-      "desc": "Ouvert à tous : les gestes anciens envers les lieux, les esprits et les morts, ceux que la Hana Do fait encore vivre. Respect, gratitude, mémoire, équilibre.",
+      "desc": "Ouvert à tous : les gestes anciens envers les lieux, les esprits et les morts, ceux qui passent de main en main. Respect, gratitude, mémoire, équilibre.",
       "techs": [
         {
           "id": "shizen_respect",
@@ -704,7 +704,7 @@
           "type": "connaissance",
           "etapes": [
             "Présenter les usages du souvenir",
-            "Transmettre les noms de la Hana Do",
+            "Inviter chacun à garder les noms des siens",
             "Distinguer honorer et approuver"
           ],
           "mudras": [],
@@ -1345,8 +1345,8 @@
       "mod": "Combat",
       "rang": "Genin",
       "cible": "Genin+",
-      "auteur": "Yaïko Okira & Kazuma Sosochi",
-      "desc": "La voie de la lame simple : Zanshin et Kimi, la lame comme extension de l'âme, les trois salutations et l'engagement envers le forgeron.",
+      "auteur": "Yaïko Okira & Kazuma Sosochi, Kito Hayashi",
+      "desc": "La voie de la lame simple : Zanshin et Kimi, la lame comme extension de l'âme, les trois salutations et l'engagement envers le forgeron. Complété par la technique de Kito Hayashi (Kenseikan).",
       "techs": [
         {
           "id": "simple_voie",
@@ -1448,6 +1448,55 @@
             "Déposer l'arme et calmer la respiration",
             "Identifier son ressenti : confiance, peur, impatience, colère",
             "Partager ce ressenti avec le groupe"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "simple_coupes",
+          "nom": "Prise et six coupes",
+          "desc": "La main arrière conduit, le tranchant suit la ligne de coupe : Men, Kesa, Giyaku Kesa, Yoko, Do, Tsuki.",
+          "type": "taijutsu",
+          "etapes": [
+            "Placer les mains et aligner le tranchant",
+            "Montrer les six coupes lentement",
+            "Revenir par le même chemin"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "simple_gardes",
+          "nom": "Les cinq gardes",
+          "desc": "Chūdan, Jōdan, Gedan, Hassō, Waki : chacune couvre une zone et en ouvre une autre.",
+          "type": "taijutsu",
+          "etapes": [
+            "Commencer par Chūdan",
+            "Montrer la force et la faiblesse de chaque garde"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "simple_initiative",
+          "nom": "Distance et initiative",
+          "desc": "Ramener le combat à un pas une coupe ; couper avant, avec ou après l'adversaire.",
+          "type": "tactique",
+          "etapes": [
+            "Travailler un pas, une coupe",
+            "Montrer les trois moments"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "simple_contres",
+          "nom": "Les contres",
+          "desc": "Debana, Nuki, Suriage, Kaeshi, Uchiotoshi, et les façons d'ouvrir une garde.",
+          "type": "taijutsu",
+          "etapes": [
+            "Contres au ralenti, attaque annoncée",
+            "Puis sans annonce"
           ],
           "mudras": [],
           "rang": "Genin"
@@ -1612,8 +1661,8 @@
       "mod": "Combat",
       "rang": "Genin",
       "cible": "Genin+",
-      "auteur": "Tetsuya Fubetsu & Nagi Kinzetsu",
-      "desc": "Le Nitōryū : combat à deux épées. Origine, les 4 gardes spécifiques à la double lame et démonstration.",
+      "auteur": "Tetsuya Fubetsu & Nagi Kinzetsu & Kito Hayashi",
+      "desc": "Le Nitōryū : combat à deux épées. Origine, les 4 gardes spécifiques à la double lame et démonstration. Complété par la technique de Kito Hayashi (Kenseikan).",
       "techs": [
         {
           "id": "nito_origine",
@@ -1676,6 +1725,129 @@
             "Placer la lame dominante près de l'épaule",
             "Enchaîner coupes horizontales, verticales ou diagonales",
             "Maîtriser la coordination des deux lames"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "nito_tenue",
+          "nom": "Tenue et façons de frapper",
+          "desc": "Une lame gère la distance, l'autre attend. Frapper en alternance, ensemble ou en décalé.",
+          "type": "taijutsu",
+          "etapes": [
+            "Corriger appuis, coudes et regard",
+            "Travailler les trois façons de frapper"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "nito_entree",
+          "nom": "L'entrée en trois temps",
+          "desc": "Trouver l'arme adverse, l'écarter, toucher avec l'autre lame.",
+          "type": "taijutsu",
+          "etapes": [
+            "Trouver",
+            "Écarter",
+            "Toucher dans le même temps"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "nito_nombre",
+          "nom": "Gardes fermées et adversaires multiples",
+          "desc": "Feintes à deux lames et placement contre plusieurs.",
+          "type": "tactique",
+          "etapes": [
+            "Montrer une lame, frapper de l'autre",
+            "Ramener les adversaires en file"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "nito_exercices",
+          "nom": "Main faible et tissage",
+          "desc": "La progression : main faible, poteau, tissage en six temps, ordres au hasard.",
+          "type": "taijutsu",
+          "etapes": [
+            "Main faible d'abord",
+            "Tissage sans que les lames se touchent",
+            "Dix doubles frappes synchronisées"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
+      "id": "kenjutsu_lourde",
+      "titre": "Kenjutsu — Lame Lourde",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Kito Hayashi",
+      "desc": "La voie de la lame lourde : prise et appuis, le huit, les quatre gardes, la distance, l'estoc et le combat contre plusieurs.",
+      "techs": [
+        {
+          "id": "lourde_prise",
+          "nom": "Prise, appuis et souffle",
+          "desc": "La main à la garde dirige, celle au pommeau fait levier. Les jambes lancent.",
+          "type": "taijutsu",
+          "etapes": [
+            "Écarter les mains",
+            "Rester stable à la fin du coup",
+            "Souffler à chaque coup"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "lourde_huit",
+          "nom": "Le huit",
+          "desc": "Enchaîner sans jamais freiner la lame, un pas par coup.",
+          "type": "taijutsu",
+          "etapes": [
+            "Sur place et lentement",
+            "Un pas par coup, en avant puis en arrière"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "lourde_gardes",
+          "nom": "Les quatre gardes",
+          "desc": "Basse, haute, à l'épaule, au sol.",
+          "type": "taijutsu",
+          "etapes": [
+            "Montrer chaque garde et son coût",
+            "Passer de l'une à l'autre"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "lourde_distance",
+          "nom": "Distance et estoc",
+          "desc": "Garder l'adversaire au bout de la lame et surprendre avec la pointe.",
+          "type": "tactique",
+          "etapes": [
+            "Sortir d'un corps à corps",
+            "Écarter, lancer, revenir"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "lourde_nombre",
+          "nom": "Seul contre plusieurs",
+          "desc": "Barrer un passage, tenir un couloir, protéger quelqu'un, lire l'arme en face.",
+          "type": "tactique",
+          "etapes": [
+            "Adapter le coup à l'endroit",
+            "Protéger un camarade dans son dos"
           ],
           "mudras": [],
           "rang": "Genin"
