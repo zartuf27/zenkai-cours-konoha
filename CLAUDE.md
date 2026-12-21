@@ -51,13 +51,13 @@ graphify-out/              — Graphe contextuel Graphify (graph.json, rapport, 
 .claude/skills/            — Skills projet versionnées (zenkai-cours : procédure d'ajout d'un cours)
 ```
 
-## Les 70 cours (par module)
+## Les 73 cours (par module)
 
 Regroupement d'affichage : dans `D.cours[]`, il n'y a que **9 modules** (voir Icônes). Les 20 techniques de nature sont toutes dans `Ninjutsu`, le Genjutsu dans `Combat`, et les 4 autres cours en attente dans `Tactique`, Shizen to Sosen no Michi (en attente lui aussi) dans son propre module `Traditions`.
 
 | Module | Cours |
 |--------|-------|
-| Fondamentaux | Règles d'Or, Nindo, Volonté du Feu, Histoire de Konoha, Chroniques de Konoha — Tome I, Règlement Intérieur |
+| Fondamentaux | Règles d'Or, Nindo, Volonté du Feu, Histoire de Konoha, Chroniques de Konoha — Tomes I à IV, Règlement Intérieur (archivé) |
 | Traditions | Shizen to Sosen no Michi |
 | Chakra | Décomposition du Chakra, Mudras, Nature de Chakra |
 | Combat | L'Arsenal du Shinobi — Tome I, Les Arts Ninja — Tomes I et II, Théorie Taijutsu, Armes Ninja, Kenjutsu — Initiation, Kenjutsu — Lame Simple, Lame Pénétrante, Ruée Acérée, Kenjutsu — Lame Double (Nitōryū), Kenjutsu — Lame Lourde, 4 cours du Kenseikan (en attente) |
@@ -75,9 +75,9 @@ Regroupement d'affichage : dans `D.cours[]`, il n'y a que **9 modules** (voir Ic
 
 ### Parcours par grade (cours obligatoires avant examen)
 
-Annonce de la Direction de l'Académie (décembre 2026). La constante `PARCOURS` liste les cours par passage (Genin, Genin Confirmé, Chūnin) et `renderParcours()` les affiche sur le Dashboard ; `passageRequis(c)` ajoute la mention « 🎓 Obligatoire » sur la page d'un cours. Les techniques de nature et de combat du rang visé (Genin = D, Genin Confirmé = C) sont résolues selon la nature et la voie du sensei. `dispo: 'next'` = à partir de l'année prochaine ; tout le reste (techniques comprises) est obligatoire dès maintenant (confirmé par l'utilisateur le 21/12). La page Cours regroupe ces cours dans leur propre catégorie « 🎓 Obligatoire — Passage X » (et le filtre Catégorie « Obligatoire ») ; ils quittent alors leur module. Les supports Mudras, Règles d'Or (hiérarchie), Volonté du Feu et Nindo ont un bloc « Complément » tiré des livres. Mise à jour de l'annonce (21/12) : les listes Genin Confirmé (Chroniques, Arsenal, Simulation de bataille) et Chūnin (Arts Ninja II, Art du Commandement, Spécialisations) remplacent les anciennes ; les techniques de nature et de combat du rang visé restent obligatoires. Le Règlement intérieur est archivé (`archive:true`) : hors des listes, visible seulement dans la catégorie 🗄️ Archive en bas de la page Cours. Vérifié sur le Discord de l'Académie (21/12/2026) : les sensei donnent bien le Tome I des Chroniques.
+Annonce de la Direction de l'Académie (décembre 2026). La constante `PARCOURS` liste les cours par passage (Genin, Genin Confirmé, Chūnin) et `renderParcours()` les affiche sur le Dashboard ; `passageRequis(c)` ajoute la mention « 🎓 Obligatoire » sur la page d'un cours. Les techniques de nature et de combat du rang visé (Genin = D, Genin Confirmé = C) sont résolues selon la nature et la voie du sensei. `dispo: 'next'` = à partir de l'année prochaine ; tout le reste (techniques comprises) est obligatoire dès maintenant (confirmé par l'utilisateur le 21/12). La page Cours regroupe ces cours dans leur propre catégorie « 🎓 Obligatoire — Passage X » (et le filtre Catégorie « Obligatoire ») ; ils quittent alors leur module. Les supports Mudras, Règles d'Or (hiérarchie), Volonté du Feu et Nindo ont un bloc « Complément » tiré des livres. Mise à jour de l'annonce (21/12) : les listes Genin Confirmé (Chroniques Tomes I à IV, Arsenal, Simulation de bataille) et Chūnin (Arts Ninja II, Art du Commandement, Spécialisations) remplacent les anciennes ; les techniques de nature et de combat du rang visé restent obligatoires. Le Règlement intérieur est archivé (`archive:true`) : hors des listes, visible seulement dans la catégorie 🗄️ Archive en bas de la page Cours. Les quatre tomes des Chroniques sont obligatoires (précision de l'utilisateur le 21/12).
 
-Les 9 cours tirés des livres viennent de la bibliothèque « La Bibliothèque du Savoir » (https://claude.ai/artifact/SB5qdmyKacHKdHo2teF7Yw, auteur Yaïko Okira) : support condensé, **sans** les épreuves ni leurs réponses. L'annonce ne précise pas le tome des Chroniques : le Tome I a été retenu.
+Les 12 cours tirés des livres viennent de la bibliothèque « La Bibliothèque du Savoir » (https://claude.ai/artifact/SB5qdmyKacHKdHo2teF7Yw, auteur Yaïko Okira) : support condensé, **sans** les épreuves ni leurs réponses. Les Tomes II à IV ont été lus dans le navigateur (le texte de la bibliothèque n'est pas récupérable par requête).
 
 ## Architecture du HTML
 
@@ -216,7 +216,7 @@ Logique de sélection `SPEC_FLAVOR` :
 
 Affichage : blocs CSS `.flavor-intro` (bordure skin, italique) et `.flavor-nature` (fond teinté, icône nature/spec).
 
-**Couverture** : les 70 cours ont des marqueurs personnalisés — soit une entrée propre dans `COURS_FLAVOR` (54 entrées, dont les 4 techniques Futon, + 5 fallbacks `_<nature>`), soit le fallback `_<nature>` pour les 16 autres techniques de nature. Tout nouveau cours doit maintenir cette couverture : 16 intros + 5 natures, sans exception.
+**Couverture** : les 73 cours ont des marqueurs personnalisés — soit une entrée propre dans `COURS_FLAVOR` (57 entrées, dont les 4 techniques Futon, + 5 fallbacks `_<nature>`), soit le fallback `_<nature>` pour les 16 autres techniques de nature. Tout nouveau cours doit maintenir cette couverture : 16 intros + 5 natures, sans exception.
 
 ### Cours Kenjutsu (structure modulaire par type de lame)
 
@@ -490,7 +490,7 @@ Pour mettre à jour le cache PWA : incrémenter la version dans `sw.js` (ex: `ze
 
 ### Cohérence lore Zenkai-RP
 - 5 clans fondateurs : Senju, Uchiha, Hyūga, Nara, Akimichi
-- Chronologie : post-Tobirama, crise de succession (pas de 3e Hokage)
+- Chronologie (Chroniques, Tomes I à IV) : Hashirama, Tobirama, Hikamatsu Nara, Aruma Senju, Seiji Hyūga, Ranma Senju, (Yoru Uchiha, non compté), Shikada Nara (7e), Zhao Hyūga (8e)
 - 10 rangs (Apprenti Genin → Hokage), senseis à partir de Genin Confirmé
 - Cycle : Katon > Futon > Raiton > Doton > Suiton > Katon
 - 12 mudras, 9 Kekkei Genkai (2 natures) + 6 Kekkei Genkai spéciaux (chakra pur) + 1 Kekkei Tōta (Jinton = 3 natures)

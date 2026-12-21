@@ -563,6 +563,159 @@
       ]
     },
     {
+      "id": "chroniques_t2",
+      "titre": "Chroniques de Konoha — Tome II",
+      "cat": "theorique",
+      "mod": "Fondamentaux",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "Le Troisième Hokage et l'Examen de la Paix, la guerre avec Suna, le complot, le règne d'Aruma et la régence.",
+      "techs": [
+        {
+          "id": "chroniques_t2_examen",
+          "nom": "L'Examen de la Paix",
+          "desc": "Hikamatsu Nara, l'incident Hakumei et la déclaration de guerre.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter le Troisième Hokage",
+            "Raconter l'incident",
+            "Distinguer le crime de la déclaration de guerre"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t2_complot",
+          "nom": "La guerre et le complot",
+          "desc": "Une paix introuvable, des proches qui conspirent, un chapeau posé.",
+          "type": "connaissance",
+          "etapes": [
+            "Décrire la guerre larvée",
+            "Exposer le complot",
+            "Expliquer le retrait du Troisième"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t2_aruma",
+          "nom": "Aruma et la régence",
+          "desc": "Le règne de la peur, la rébellion et le choix du Cinquième.",
+          "type": "connaissance",
+          "etapes": [
+            "Montrer comment le pouvoir se durcit",
+            "Séparer ce qui est établi de ce qui est rapporté",
+            "Raconter la rébellion et la régence"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
+      "id": "chroniques_t3",
+      "titre": "Chroniques de Konoha — Tome III",
+      "cat": "theorique",
+      "mod": "Fondamentaux",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "La main de fer de Seiji, la crise du domaine Uchiha, la reconstruction de Ranma et les Dunes Sanglantes.",
+      "techs": [
+        {
+          "id": "chroniques_t3_seiji",
+          "nom": "Seiji et la main de fer",
+          "desc": "Un règne choisi pour sa dureté, jusqu'à l'exécution de Rin Hyūga.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter le Cinquième",
+            "Raconter la crise de Rin et Sena",
+            "Expliquer la dérive vers la faute collective"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t3_domaine",
+          "nom": "Le domaine Uchiha",
+          "desc": "La loyauté mise à l'épreuve et le renversement d'un Hokage.",
+          "type": "connaissance",
+          "etapes": [
+            "Exposer le dilemme de Khan",
+            "Raconter le renversement",
+            "Tirer la leçon sur l'obéissance"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t3_ranma",
+          "nom": "Ranma et la reconstruction",
+          "desc": "Le Sixième, sa chaîne de commandement, Suna et les adieux.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter la reconstruction",
+            "Raconter le duel et les Dunes Sanglantes",
+            "Comparer les fins de règne"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
+      "id": "chroniques_t4",
+      "titre": "Chroniques de Konoha — Tome IV",
+      "cat": "theorique",
+      "mod": "Fondamentaux",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "Yoru Uchiha contesté par son village, le trouble autour d'Ikasama, puis le Septième et le Huitième Hokage.",
+      "techs": [
+        {
+          "id": "chroniques_t4_yoru",
+          "nom": "Le gouvernement de Yoru",
+          "desc": "Des décisions contestées et une fracture qui traverse les clans.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter la génération nouvelle",
+            "Expliquer la dissolution des forces spéciales",
+            "Montrer que la fracture traverse les clans"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t4_ikasama",
+          "nom": "Le trouble autour d'Ikasama",
+          "desc": "Le golem aux portes : distinguer l'observé du supposé.",
+          "type": "connaissance",
+          "etapes": [
+            "Raconter les faits observés",
+            "Exposer le soupçon de Genjutsu",
+            "Dire ce qui n'est pas démontré"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t4_succession",
+          "nom": "Le Septième et le Huitième",
+          "desc": "Shikada, Zhao et la liste officielle des Hokage.",
+          "type": "connaissance",
+          "etapes": [
+            "Raconter l'éviction de Yoru",
+            "Expliquer la numérotation officielle",
+            "Juger un shinobi sur ses actes"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
       "id": "reglement_interieur",
       "archive": true,
       "titre": "Règlement Intérieur de l'Académie",
