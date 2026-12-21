@@ -8815,6 +8815,7 @@ function safeAvatar(url){return url&&/^data:image\/(png|jpeg|gif|webp);base64,[A
 const VIEWS=[
   {id:'dashboard',icon:'📊',label:'Tableau de bord'},
   {id:'cours',icon:'📚',label:'Cours'},
+  {id:'obligatoire',icon:'🎓',label:'Cours obligatoires'},
   {id:'mudras',icon:'🤞',label:'Mudras'},
   {id:'natures',icon:'🔥',label:'Natures'},
   {id:'hierarchie',icon:'👑',label:'Hiérarchie'},
@@ -8879,6 +8880,7 @@ function render(){
   switch(curView){
     case'dashboard':el.innerHTML=renderDash();break;
     case'cours':el.innerHTML=renderCoursList();break;
+    case'obligatoire':el.innerHTML=renderObligatoire();break;
     case'detail':el.innerHTML=renderDetail();break;
     case'mudras':el.innerHTML=renderMudras();break;
     case'natures':el.innerHTML=renderNatures();break;
@@ -8910,29 +8912,54 @@ function passageRequis(c){
   const p=PARCOURS.find(p=>p.cours.some(e=>e.id===c.id)||(p.niveau===c.rang&&c.cat==='pratique'&&(coursNature(c.id)||coursSpec(c.id))));
   return p?p.grade:null;
 }
+// Prérequis d'un passage pour le sensei courant : techniques du rang (nature, combat) puis cours
+function coursDuPassage(p){
+  const nat=D.natures.find(n=>n.id===getSensei().nature);
+  const techs=[], theorie=[], manques=[], vus=new Set();
+  if(p.niveau){
+    if(!nat) manques.push('Choisis ta nature (page Sensei) pour voir les techniques de rang '+p.lettre+'.');
+    else COURS_LISTES.filter(c=>coursNature(c.id)===nat.id&&c.rang===p.niveau).forEach(c=>{vus.add(c.id);techs.push({c,icon:nat.icon})});
+    const combat=COURS_LISTES.filter(c=>coursSpec(c.id)&&c.cat==='pratique'&&c.rang===p.niveau&&coursVisibleForSensei(c));
+    combat.forEach(c=>{vus.add(c.id);techs.push({c,icon:coursSpec(c.id)==='kenjutsu'?'🗡️':'🥋'})});
+    if(!combat.length) manques.push('Aucune technique de combat de rang '+p.lettre+' pour ta voie à ce jour.');
+  }
+  p.cours.forEach(e=>{
+    const c=cours(e.id);
+    if(c&&!vus.has(c.id)&&(e.tousStyles||coursVisibleForSensei(c))) theorie.push({c,dispo:e.dispo});
+  });
+  return{techs,theorie,manques};
+}
+const manqueHtml=t=>`<span style="font-size:0.7rem;color:var(--text-muted);font-style:italic">${t}</span>`;
 function renderParcours(){
-  const s=getSensei();
-  const nat=D.natures.find(n=>n.id===s.nature);
-  const chip=(c,dispo,icon)=>`<span class="state-badge state-${coursState(c)}" style="cursor:pointer;font-size:0.7rem" onclick="openCours('${c.id}')">${icon?icon+' ':''}${c.titre}${dispo==='next'?' · année prochaine':' · dès maintenant'}</span>`;
-  const vide=t=>`<span style="font-size:0.7rem;color:var(--text-muted);font-style:italic">${t}</span>`;
+  const chip=({c,dispo,icon})=>`<span class="state-badge state-${coursState(c)}" style="cursor:pointer;font-size:0.7rem" onclick="openCours('${c.id}')">${icon?icon+' ':''}${c.titre}${dispo==='next'?' · année prochaine':' · dès maintenant'}</span>`;
   let h=`<div style="margin:20px 0 8px;font-size:0.85rem;font-weight:600;color:var(--text-bright)">🎓 Cours obligatoires avant examen</div>`;
   PARCOURS.forEach(p=>{
-    const vus=new Set();
-    const chips=[];
-    if(p.niveau){
-      if(!nat) chips.push(vide('Choisis ta nature (page Sensei) pour voir les techniques de rang '+p.lettre+'.'));
-      else COURS_LISTES.filter(c=>coursNature(c.id)===nat.id&&c.rang===p.niveau).forEach(c=>{vus.add(c.id);chips.push(chip(c,null,nat.icon))});
-      const combat=COURS_LISTES.filter(c=>coursSpec(c.id)&&c.cat==='pratique'&&c.rang===p.niveau&&coursVisibleForSensei(c));
-      combat.forEach(c=>{vus.add(c.id);chips.push(chip(c,null,coursSpec(c.id)==='kenjutsu'?'🗡️':'🥋'))});
-      if(!combat.length) chips.push(vide('Aucune technique de combat de rang '+p.lettre+' pour ta voie à ce jour.'));
-    }
-    p.cours.forEach(e=>{
-      const c=cours(e.id);
-      if(c&&!vus.has(c.id)&&(e.tousStyles||coursVisibleForSensei(c))) chips.push(chip(c,e.dispo));
-    });
+    const{techs,theorie,manques}=coursDuPassage(p);
     h+=`<div class="card" style="padding:12px;margin-bottom:8px">
       <div style="font-weight:600;color:var(--accent-gold);font-size:0.82rem">${p.icon} Passage ${p.grade} <span style="font-weight:400;color:var(--text-muted)">· pour les ${p.public}</span></div>
-      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;align-items:center">${chips.join('')}</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;align-items:center">${[...techs.map(chip),...manques.map(manqueHtml),...theorie.map(chip)].join('')}</div>
+    </div>`;
+  });
+  return h;
+}
+
+// ================================================================
+// COURS OBLIGATOIRES — prérequis par passage de grade
+// ================================================================
+function renderObligatoire(){
+  let h=`<div class="page-header"><div class="page-title">${getSidebarLabel('obligatoire')}</div><div class="page-desc">Les cours à avoir suivis avant chaque examen de passage.</div></div>`;
+  const ligne=({c,dispo,icon})=>`<div class="card card-clickable" role="link" tabindex="0" onclick="openCours('${c.id}')" style="padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <span>${icon?icon+' ':''}${c.titre}${dispo==='next'?' <span class="badge">Année prochaine</span>':''}</span>${stBadge(coursState(c))}
+  </div>`;
+  const bloc=(titre,liste)=>liste.length?`<div style="margin:12px 0 6px;font-size:0.78rem;font-weight:600;color:var(--text-muted)">${titre}</div>${liste.map(ligne).join('')}`:'';
+  PARCOURS.forEach(p=>{
+    const{techs,theorie,manques}=coursDuPassage(p);
+    const tous=[...theorie,...techs];
+    const faits=tous.filter(x=>coursState(x.c)==='maitrisee').length;
+    h+=`<div class="module-section">
+      <div class="module-header"><span class="module-name">${p.icon} Passage ${p.grade} · pour les ${p.public}</span><span class="module-count">${faits} / ${tous.length} complétés</span></div>
+      ${bloc('Cours',theorie)}${bloc('Techniques du rang '+(p.lettre||''),techs)}
+      ${manques.map(t=>`<div>${manqueHtml(t)}</div>`).join('')}
     </div>`;
   });
   return h;
@@ -11568,6 +11595,7 @@ function closeTourStep(){
 const SIDEBAR_TIPS={
   dashboard:{title:'Tableau de bord',text:'Vue d\'ensemble de votre progression. Votre carte sensei et vos stats.'},
   cours:{title:'Cours',text:'Tous vos cours classés par module. Cliquez pour voir le contenu, cocher les étapes et marquer "cours donné".'},
+  obligatoire:{title:'Cours obligatoires',text:'Les prérequis de chaque examen de passage, selon votre nature et votre voie.'},
   detail:{title:'Notes de cours',text:'<div style="background:var(--skin-bg-tint,rgba(100,100,100,0.08));border:1px solid var(--skin-primary,#888);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:0.88rem"><strong>📋 Copier pour les élèves</strong> — en haut de chaque cours. Un clic = notes prêtes à coller en jeu.</div>Deux onglets : 🎤 <strong>Support oral</strong> (votre guide pour enseigner) et 📋 <strong>Marqueurs</strong> (vos repères personnels).<br>Boutons <strong>+1 Cours donné</strong> ou <strong>Proposé (0 élève)</strong> pour l\'historique.'},
   mudras:{title:'Mudras',text:'Référence des 12 signes de main. Cochez ceux que vous maîtrisez.'},
   natures:{title:'Natures',text:'Les 5 natures de chakra, le cycle de supériorité et les Kekkei Genkai.'},
@@ -11581,22 +11609,22 @@ const SIDEBAR_TIPS={
 
 // Sidebar labels adaptés au type de sensei
 const SIDEBAR_LABELS={
-  sage:{dashboard:'Vue d\'ensemble',cours:'Enseignements',mudras:'Les Douze Sceaux',natures:'Les Cinq Voies',hierarchie:'L\'Ordre shinobi',admin:'Préceptes',annonces:'Paroles du maître',bilan:'Méditation du mois',historique:'Chroniques',sensei:'Mon chemin',brouillons:'Enseignements à l\'étude'},
-  dur:{dashboard:'Briefing',cours:'Programme',mudras:'Sceaux de combat',natures:'Affinités',hierarchie:'Chaîne de commandement',admin:'Protocole',annonces:'Ordres de mission',bilan:'Rapport',historique:'Dossier',sensei:'Identité',brouillons:'En cours d\'approbation'},
-  guerrier:{dashboard:'QG',cours:'Entraînement',mudras:'Arsenal mudras',natures:'Éléments',hierarchie:'Les rangs',admin:'Code du guerrier',annonces:'Appel au combat',bilan:'Victoires du mois',historique:'Palmarès',sensei:'Mon feu',brouillons:'Techniques à l\'essai'},
-  bienveillant:{dashboard:'Mon espace',cours:'Nos cours',mudras:'Apprendre les mudras',natures:'Découvrir sa nature',hierarchie:'Grandir ensemble',admin:'Nos règles',annonces:'Nouvelles',bilan:'Notre mois',historique:'Nos souvenirs',sensei:'À propos de moi',brouillons:'Cours en préparation'},
-  mysterieux:{dashboard:'Le voile',cours:'Les arcanes',mudras:'Sceaux oubliés',natures:'L\'Essence',hierarchie:'Les cercles',admin:'Lois non-écrites',annonces:'Murmures',bilan:'Ce que la lune a vu',historique:'Échos du passé',sensei:'Qui suis-je ?',brouillons:'Savoirs non révélés'},
-  stratege:{dashboard:'Situation',cours:'Modules tactiques',mudras:'Séquences de sceaux',natures:'Variables élémentaires',hierarchie:'Organigramme',admin:'Règles d\'engagement',annonces:'Déploiements',bilan:'Analyse mensuelle',historique:'Base de données',sensei:'Profil opérateur',brouillons:'Prototypes tactiques'},
-  veteran:{dashboard:'Poste de garde',cours:'Ce qu\'on m\'a pas appris',mudras:'Les gestes qui sauvent',natures:'Forces du terrain',hierarchie:'Ceux qui commandent',admin:'Les vraies règles',annonces:'Appel',bilan:'Encore un mois debout',historique:'Cicatrices',sensei:'Qui je suis',brouillons:'Pas encore ficelé'},
-  fraternel:{dashboard:'La maison',cours:'On apprend ensemble',mudras:'Les mudras, tranquille',natures:'Ta nature à toi',hierarchie:'La famille ninja',admin:'Les règles du groupe',annonces:'Hey, venez !',bilan:'Ce qu\'on a fait ce mois',historique:'Nos aventures',sensei:'C\'est moi',brouillons:'On teste des trucs'},
-  ironique:{dashboard:'Le bazar',cours:'Cours (si on peut appeler ça comme ça)',mudras:'Les trucs avec les mains',natures:'Feu, eau, blabla',hierarchie:'Qui commande (en théorie)',admin:'Les "règles"',annonces:'Spam officiel',bilan:'Le bilan (si ça intéresse)',historique:'Tout ce bordel',sensei:'Le magnifique',brouillons:'Le labo douteux'},
-  ermite:{dashboard:'Le rocher',cours:'Les leçons de la forêt',mudras:'Signes sacrés',natures:'Les souffles du monde',hierarchie:'Rangs et tout ça',admin:'Règles... ouais',annonces:'Convocations',bilan:'Ce que j\'ai fait (à peu près)',historique:'Journal de route',sensei:'Le vagabond',brouillons:'Trucs pas finis'},
-  ombre:{dashboard:'Central',cours:'Dossiers classifiés',mudras:'Protocoles gestuels',natures:'Vecteurs élémentaires',hierarchie:'Structure hiérarchique',admin:'Directive',annonces:'Transmission',bilan:'Rapport opérationnel',historique:'Logs',sensei:'Profil agent',brouillons:'Dossiers en attente'},
-  sensei_noble:{dashboard:'Le pavillon',cours:'Arts de l\'Académie',mudras:'Sceaux ancestraux',natures:'Les Cinq Piliers',hierarchie:'L\'Ordre établi',admin:'Code d\'honneur',annonces:'Décrets',bilan:'Rapport solennel',historique:'Archives nobles',sensei:'Mon blason',brouillons:'Ébauches du pavillon'},
-  rebelle:{dashboard:'Mon bordel organisé',cours:'Ce que je leur apprends',mudras:'Les signes, vite fait',natures:'Mon élément, ta gueule',hierarchie:'La hiérarchie (lol)',admin:'Les "règles" (mdr)',annonces:'Appels (ou pas)',bilan:'Ce que j\'ai foutu ce mois',historique:'Mon casier',sensei:'C\'est moi, deal with it',brouillons:'Mes idées pas validées'},
-  mentor:{dashboard:'Le temple',cours:'Leçons intérieures',mudras:'Gestes de l\'âme',natures:'Harmonies',hierarchie:'Les degrés de l\'éveil',admin:'Préceptes sacrés',annonces:'Invitation à la pratique',bilan:'Bilan de conscience',historique:'Le chemin parcouru',sensei:'Mon essence',brouillons:'Méditations inachevées'},
-  chasseur:{dashboard:'Le terrier',cours:'Techniques de terrain',mudras:'Sceaux de traque',natures:'Instinct élémentaire',hierarchie:'La meute',admin:'Loi de la forêt',annonces:'Appel de la meute',bilan:'Tableau de chasse',historique:'Traces',sensei:'L\'alpha',brouillons:'Pistes non confirmées'},
-  tacticien:{dashboard:'Échiquier',cours:'Pions et stratégies',mudras:'Combinaisons',natures:'Leviers élémentaires',hierarchie:'Pièces du jeu',admin:'Règles du jeu',annonces:'Coups annoncés',bilan:'Partie du mois',historique:'Historique des coups',sensei:'Le marionnettiste',brouillons:'Coups en préparation'}
+  sage:{dashboard:'Vue d\'ensemble',cours:'Enseignements',obligatoire:'La Voie des grades',mudras:'Les Douze Sceaux',natures:'Les Cinq Voies',hierarchie:'L\'Ordre shinobi',admin:'Préceptes',annonces:'Paroles du maître',bilan:'Méditation du mois',historique:'Chroniques',sensei:'Mon chemin',brouillons:'Enseignements à l\'étude'},
+  dur:{dashboard:'Briefing',cours:'Programme',obligatoire:'Prérequis',mudras:'Sceaux de combat',natures:'Affinités',hierarchie:'Chaîne de commandement',admin:'Protocole',annonces:'Ordres de mission',bilan:'Rapport',historique:'Dossier',sensei:'Identité',brouillons:'En cours d\'approbation'},
+  guerrier:{dashboard:'QG',cours:'Entraînement',obligatoire:'Avant l\'examen',mudras:'Arsenal mudras',natures:'Éléments',hierarchie:'Les rangs',admin:'Code du guerrier',annonces:'Appel au combat',bilan:'Victoires du mois',historique:'Palmarès',sensei:'Mon feu',brouillons:'Techniques à l\'essai'},
+  bienveillant:{dashboard:'Mon espace',cours:'Nos cours',obligatoire:'Pour réussir ton examen',mudras:'Apprendre les mudras',natures:'Découvrir sa nature',hierarchie:'Grandir ensemble',admin:'Nos règles',annonces:'Nouvelles',bilan:'Notre mois',historique:'Nos souvenirs',sensei:'À propos de moi',brouillons:'Cours en préparation'},
+  mysterieux:{dashboard:'Le voile',cours:'Les arcanes',obligatoire:'Les épreuves du seuil',mudras:'Sceaux oubliés',natures:'L\'Essence',hierarchie:'Les cercles',admin:'Lois non-écrites',annonces:'Murmures',bilan:'Ce que la lune a vu',historique:'Échos du passé',sensei:'Qui suis-je ?',brouillons:'Savoirs non révélés'},
+  stratege:{dashboard:'Situation',cours:'Modules tactiques',obligatoire:'Objectifs de grade',mudras:'Séquences de sceaux',natures:'Variables élémentaires',hierarchie:'Organigramme',admin:'Règles d\'engagement',annonces:'Déploiements',bilan:'Analyse mensuelle',historique:'Base de données',sensei:'Profil opérateur',brouillons:'Prototypes tactiques'},
+  veteran:{dashboard:'Poste de garde',cours:'Ce qu\'on m\'a pas appris',obligatoire:'Avant qu\'on te lâche',mudras:'Les gestes qui sauvent',natures:'Forces du terrain',hierarchie:'Ceux qui commandent',admin:'Les vraies règles',annonces:'Appel',bilan:'Encore un mois debout',historique:'Cicatrices',sensei:'Qui je suis',brouillons:'Pas encore ficelé'},
+  fraternel:{dashboard:'La maison',cours:'On apprend ensemble',obligatoire:'Avant ton examen',mudras:'Les mudras, tranquille',natures:'Ta nature à toi',hierarchie:'La famille ninja',admin:'Les règles du groupe',annonces:'Hey, venez !',bilan:'Ce qu\'on a fait ce mois',historique:'Nos aventures',sensei:'C\'est moi',brouillons:'On teste des trucs'},
+  ironique:{dashboard:'Le bazar',cours:'Cours (si on peut appeler ça comme ça)',obligatoire:'Pas le choix',mudras:'Les trucs avec les mains',natures:'Feu, eau, blabla',hierarchie:'Qui commande (en théorie)',admin:'Les "règles"',annonces:'Spam officiel',bilan:'Le bilan (si ça intéresse)',historique:'Tout ce bordel',sensei:'Le magnifique',brouillons:'Le labo douteux'},
+  ermite:{dashboard:'Le rocher',cours:'Les leçons de la forêt',obligatoire:'Faut passer par là',mudras:'Signes sacrés',natures:'Les souffles du monde',hierarchie:'Rangs et tout ça',admin:'Règles... ouais',annonces:'Convocations',bilan:'Ce que j\'ai fait (à peu près)',historique:'Journal de route',sensei:'Le vagabond',brouillons:'Trucs pas finis'},
+  ombre:{dashboard:'Central',cours:'Dossiers classifiés',obligatoire:'Habilitations',mudras:'Protocoles gestuels',natures:'Vecteurs élémentaires',hierarchie:'Structure hiérarchique',admin:'Directive',annonces:'Transmission',bilan:'Rapport opérationnel',historique:'Logs',sensei:'Profil agent',brouillons:'Dossiers en attente'},
+  sensei_noble:{dashboard:'Le pavillon',cours:'Arts de l\'Académie',obligatoire:'Devoirs de rang',mudras:'Sceaux ancestraux',natures:'Les Cinq Piliers',hierarchie:'L\'Ordre établi',admin:'Code d\'honneur',annonces:'Décrets',bilan:'Rapport solennel',historique:'Archives nobles',sensei:'Mon blason',brouillons:'Ébauches du pavillon'},
+  rebelle:{dashboard:'Mon bordel organisé',cours:'Ce que je leur apprends',obligatoire:'Les trucs imposés',mudras:'Les signes, vite fait',natures:'Mon élément, ta gueule',hierarchie:'La hiérarchie (lol)',admin:'Les "règles" (mdr)',annonces:'Appels (ou pas)',bilan:'Ce que j\'ai foutu ce mois',historique:'Mon casier',sensei:'C\'est moi, deal with it',brouillons:'Mes idées pas validées'},
+  mentor:{dashboard:'Le temple',cours:'Leçons intérieures',obligatoire:'Les seuils à franchir',mudras:'Gestes de l\'âme',natures:'Harmonies',hierarchie:'Les degrés de l\'éveil',admin:'Préceptes sacrés',annonces:'Invitation à la pratique',bilan:'Bilan de conscience',historique:'Le chemin parcouru',sensei:'Mon essence',brouillons:'Méditations inachevées'},
+  chasseur:{dashboard:'Le terrier',cours:'Techniques de terrain',obligatoire:'Avant la grande chasse',mudras:'Sceaux de traque',natures:'Instinct élémentaire',hierarchie:'La meute',admin:'Loi de la forêt',annonces:'Appel de la meute',bilan:'Tableau de chasse',historique:'Traces',sensei:'L\'alpha',brouillons:'Pistes non confirmées'},
+  tacticien:{dashboard:'Échiquier',cours:'Pions et stratégies',obligatoire:'Coups obligés',mudras:'Combinaisons',natures:'Leviers élémentaires',hierarchie:'Pièces du jeu',admin:'Règles du jeu',annonces:'Coups annoncés',bilan:'Partie du mois',historique:'Historique des coups',sensei:'Le marionnettiste',brouillons:'Coups en préparation'}
 };
 
 function getSidebarLabel(viewId){

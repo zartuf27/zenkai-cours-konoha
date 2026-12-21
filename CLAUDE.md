@@ -81,12 +81,13 @@ Les 12 cours tirés des livres viennent de la bibliothèque « La Bibliothèque 
 
 ## Architecture du HTML
 
-### Vue d'ensemble des pages (sidebar — 11 vues)
+### Vue d'ensemble des pages (sidebar — 12 vues)
 
 | Page | ID | Fonction |
 |------|----|----------|
 | 📊 Dashboard | `dashboard` | Carte sensei, stats globales, progression par module, cours en cours |
 | 📚 Cours | `cours` | Liste filtrable (texte, catégorie, module, rang, état) |
+| 🎓 Cours obligatoires | `obligatoire` | Prérequis par passage de grade (`renderObligatoire()`, liste commune avec le Dashboard : `coursDuPassage()`) |
 | *(détail)* | `detail` | Bouton « 📋 Copier pour les élèves » en haut, 2 onglets (🎤 Support oral / 📋 Marqueurs), techniques, checklist, compteur |
 | 🤞 Mudras | `mudras` | Référence des 12 mudras |
 | 🔥 Natures | `natures` | 5 natures, cycle, kekkei genkai, bannière perso |
@@ -121,7 +122,7 @@ Sage 🍃, Implacable 🗡️, Guerrier 🔥, Bienveillant 🌸, Énigmatique �
 
 Chaque type : 1 citation par entrée de `SENSEI_QUOTES` (59 entrées : 54 cours + 5 fallbacks `_<nature>`, soit 16 × 59 = 944) + greeting dashboard + animation avatar spécifique.
 
-Les **16 types** personnalisent les **11 onglets** de la sidebar (`SIDEBAR_LABELS`). Chaque type a un vocabulaire complet adapté à sa personnalité (HRP assumé) :
+Les **16 types** personnalisent les **12 onglets** de la sidebar (`SIDEBAR_LABELS`). Chaque type a un vocabulaire complet adapté à sa personnalité (HRP assumé) :
 - Sage : "Enseignements", "Méditation du mois", "Chroniques"
 - Implacable : "Briefing", "Programme", "Chaîne de commandement"
 - Guerrier : "QG", "Entraînement", "Victoires du mois"
@@ -407,7 +408,7 @@ L'overlay porte l'id `presentationOverlay` : c'est par cet id que le raccourci �
 | `const ONBOARD_FINAL` | Mots de fin du tuto par type (16 entrées) |
 | `const TOUR_TIPS_TYPED` | Descriptions d'onglets par type (8 types × 5 onglets) |
 | `const SIDEBAR_TIPS` | Descriptions d'onglets génériques (11 vues) |
-| `const SIDEBAR_LABELS` | Labels sidebar personnalisés par type (16 types × 11 onglets) |
+| `const SIDEBAR_LABELS` | Labels sidebar personnalisés par type (16 types × 12 onglets) |
 
 ### Persistence (localStorage clé `zenkai_v2`)
 
