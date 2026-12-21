@@ -6,16 +6,16 @@
     "semantic_hash": "21982eba26cc4f6321e5c183aaf2475b"
   },
   "donnees_cours.json": {
-    "mtime": 1797879947.1289196,
-    "seen": 1797880017.97862,
-    "ast_hash": "c80b8649792958c643b9b871cc9e9501",
-    "semantic_hash": "c80b8649792958c643b9b871cc9e9501"
+    "mtime": 1797884432.0465705,
+    "seen": 1797887266.4550729,
+    "ast_hash": "78de28819f4be4ac2f7764d3eed151f7",
+    "semantic_hash": "78de28819f4be4ac2f7764d3eed151f7"
   },
   "CLAUDE.md": {
-    "mtime": 1797880012.2959409,
-    "seen": 1797880017.9786115,
-    "ast_hash": "cb8ca9cfa3de427ab421fcb98b7073c5",
-    "semantic_hash": "cb8ca9cfa3de427ab421fcb98b7073c5"
+    "mtime": 1797887245.4786372,
+    "seen": 1797887266.4550855,
+    "ast_hash": "76dc250d380157b02531b01497bfb909",
+    "semantic_hash": "76dc250d380157b02531b01497bfb909"
   },
   "Cours du sensei renard/HTML/armes ninja renard.html": {
     "mtime": 1782616085.3212354,
@@ -108,10 +108,10 @@
     "semantic_hash": "046a88c0f313a96a62e9c47369228587"
   },
   "gestion_cours_zenkai.html": {
-    "mtime": 1797879955.0314708,
-    "seen": 1797880017.9786177,
-    "ast_hash": "bf1a3e7d1ee789da74249ee6cf775119",
-    "semantic_hash": "bf1a3e7d1ee789da74249ee6cf775119"
+    "mtime": 1797884816.501019,
+    "seen": 1797887266.4551194,
+    "ast_hash": "1131be38e84fe2e669550d03007972be",
+    "semantic_hash": "1131be38e84fe2e669550d03007972be"
   },
   "graphify-out/converted/Aide pour construire les cours_959fb678.md": {
     "mtime": 1789338145.1185358,
@@ -276,10 +276,10 @@
     "semantic_hash": "cb28f9fb76e112886206a96ece844764"
   },
   "sw.js": {
-    "mtime": 1797879770.5465636,
-    "seen": 1797880017.978622,
-    "ast_hash": "dbb51f0205e2f4b855130a0f277e4e46",
-    "semantic_hash": "dbb51f0205e2f4b855130a0f277e4e46"
+    "mtime": 1797884816.5015278,
+    "seen": 1797887266.45508,
+    "ast_hash": "256be6f23dac37af5a2d6e498b9ecca0",
+    "semantic_hash": "256be6f23dac37af5a2d6e498b9ecca0"
   },
   "icon-192.svg": {
     "mtime": 1789354410.9763727,
@@ -358,5 +358,41 @@
     "seen": 1792099991.1284902,
     "ast_hash": "558fe497e0d763ebfc7bd6c0470dfc44",
     "semantic_hash": "558fe497e0d763ebfc7bd6c0470dfc44"
+  },
+  "NEWS/cours-lame-lourde.pdf": {
+    "mtime": 1797879543.0714743,
+    "seen": 1797887266.4551642,
+    "ast_hash": "e2a22a34aa2b14a9677b8a53351782a3",
+    "semantic_hash": "e2a22a34aa2b14a9677b8a53351782a3"
+  },
+  "NEWS/cours-lame-simple.pdf": {
+    "mtime": 1797879558.1135466,
+    "seen": 1797887266.4551654,
+    "ast_hash": "23f0d8c98e2353a9d2b546d6cbb1b04a",
+    "semantic_hash": "23f0d8c98e2353a9d2b546d6cbb1b04a"
+  },
+  "NEWS/cours-lames-doubles.pdf": {
+    "mtime": 1797879552.4021728,
+    "seen": 1797887266.4551668,
+    "ast_hash": "826ca175f0883c1e9e1a65fbf31fab31",
+    "semantic_hash": "826ca175f0883c1e9e1a65fbf31fab31"
+  },
+  "NEWS/2026-09-28 16_59_42-NVIDIA GeForce Overlay DT.png": {
+    "mtime": 1790607600.186597,
+    "seen": 1797887266.4551678,
+    "ast_hash": "f4c0ab7daffe8a37af500f292cbcb92a",
+    "semantic_hash": "f4c0ab7daffe8a37af500f292cbcb92a"
+  },
+  "NEWS/2026-09-28 17_00_05-NVIDIA GeForce Overlay DT.png": {
+    "mtime": 1790607613.407016,
+    "seen": 1797887266.4551687,
+    "ast_hash": "8291def15d7608a7df02ca73a66cdd15",
+    "semantic_hash": "8291def15d7608a7df02ca73a66cdd15"
+  },
+  "NEWS/2026-09-28 17_00_18-NVIDIA GeForce Overlay DT.png": {
+    "mtime": 1790607623.8823612,
+    "seen": 1797887266.4551697,
+    "ast_hash": "50a5db12c0dc570af70f5558234878b1",
+    "semantic_hash": "50a5db12c0dc570af70f5558234878b1"
   }
 }
