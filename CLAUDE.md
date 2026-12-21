@@ -77,7 +77,7 @@ Regroupement d'affichage : dans `D.cours[]`, il n'y a que **9 modules** (voir Ic
 
 Annonce de la Direction de l'Académie (décembre 2026). La constante `PARCOURS` liste les cours par passage (Genin, Genin Confirmé, Chūnin) et `renderParcours()` les affiche sur le Dashboard ; `passageRequis(c)` ajoute la mention « 🎓 Obligatoire » sur la page d'un cours. Les techniques de nature et de combat du rang visé (Genin = D, Genin Confirmé = C) sont résolues selon la nature et la voie du sensei. `dispo: 'next'` = à partir de l'année prochaine ; tout le reste (techniques comprises) est obligatoire dès maintenant (confirmé par l'utilisateur le 21/12). La page Cours regroupe ces cours dans leur propre catégorie « 🎓 Obligatoire — Passage X » (et le filtre Catégorie « Obligatoire ») ; ils quittent alors leur module. Les supports Mudras, Règles d'Or (hiérarchie), Volonté du Feu et Nindo ont un bloc « Complément » tiré des livres. Mise à jour de l'annonce (21/12) : les listes Genin Confirmé (Chroniques Tomes I à IV, Arsenal, Simulation de bataille) et Chūnin (Arts Ninja II, Art du Commandement, Spécialisations) remplacent les anciennes ; les techniques de nature et de combat du rang visé restent obligatoires. Le Règlement intérieur est archivé (`archive:true`) : hors des listes, visible seulement dans la catégorie 🗄️ Archive en bas de la page Cours. Les quatre tomes des Chroniques sont obligatoires (précision de l'utilisateur le 21/12).
 
-Les 12 cours tirés des livres viennent de la bibliothèque « La Bibliothèque du Savoir » (https://claude.ai/artifact/SB5qdmyKacHKdHo2teF7Yw, auteur Yaïko Okira) : support condensé, **sans** les épreuves ni leurs réponses. Les Tomes II à IV ont été lus dans le navigateur (le texte de la bibliothèque n'est pas récupérable par requête).
+Les 12 cours tirés des livres viennent de la bibliothèque « La Bibliothèque du Savoir » (https://claude.ai/artifact/SB5qdmyKacHKdHo2teF7Yw, auteur Yaïko Okira) : support condensé, **sans** les épreuves ni leurs réponses. Les Tomes II à IV ont été lus dans le navigateur (le texte de la bibliothèque n'est pas récupérable par requête) ; l'adresse suivie de `#livre-chro1-page-N` (`chro2`, `chro3`, `chroniques4`) ouvre un livre à la page voulue.
 
 ## Architecture du HTML
 
@@ -491,7 +491,7 @@ Pour mettre à jour le cache PWA : incrémenter la version dans `sw.js` (ex: `ze
 
 ### Cohérence lore Zenkai-RP
 - 5 clans fondateurs : Senju, Uchiha, Hyūga, Nara, Akimichi
-- Chronologie (Chroniques, Tomes I à IV) : Hashirama, Tobirama, Hikamatsu Nara, Aruma Senju, Seiji Hyūga, Ranma Senju, (Yoru Uchiha, non compté), Shikada Nara (7e), Zhao Hyūga (8e)
+- Chronologie (Chroniques, Tomes I à IV) : Hashirama, Tobirama, Hikamatsu Nara, Aruma Senju, Seiji Hyūga, Ranma Senju, (Yoru Uchiha, non compté), Shikada Nara (7e), Zhao Hyūga (8e). La Bibliothèque du Savoir fait foi (tranché par l'utilisateur le 21/12) : la succession de Tobirama « ne fut pas sans tensions », la crise existe donc, mais Hikamatsu est bien reconnu Troisième Hokage. Ne plus écrire « pas de 3e Hokage ». Le Vault ne connaît pas encore ces noms
 - 10 rangs (Apprenti Genin → Hokage), senseis à partir de Genin Confirmé
 - Cycle : Katon > Futon > Raiton > Doton > Suiton > Katon
 - 12 mudras, 9 Kekkei Genkai (2 natures) + 6 Kekkei Genkai spéciaux (chakra pur) + 1 Kekkei Tōta (Jinton = 3 natures)
