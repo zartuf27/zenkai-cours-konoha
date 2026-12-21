@@ -499,6 +499,70 @@
       ]
     },
     {
+      "id": "chroniques_t1",
+      "titre": "Chroniques de Konoha — Tome I",
+      "cat": "theorique",
+      "mod": "Fondamentaux",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "Du temps des clans à la naissance de Konoha : l'idéal d'Hashirama, les institutions de Tobirama et la transmission.",
+      "techs": [
+        {
+          "id": "chroniques_t1_clans",
+          "nom": "Le temps des clans",
+          "desc": "Le monde morcelé avant le village : contrats, vengeances, enfants de la guerre.",
+          "type": "connaissance",
+          "etapes": [
+            "Décrire un monde sans village",
+            "Expliquer la chaîne des vengeances",
+            "Nuancer : honneur et limite des clans"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t1_fondation",
+          "nom": "Le rêve et la fondation",
+          "desc": "Hashirama, Madara et la naissance du Village de la Feuille.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter les deux héritiers",
+            "Raconter le rêve partagé",
+            "Expliquer le rôle du Premier Hokage"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t1_institutions",
+          "nom": "Tobirama et les institutions",
+          "desc": "Des règles, une Académie, et une méfiance aux lourdes suites.",
+          "type": "connaissance",
+          "etapes": [
+            "Montrer pourquoi bâtir pour durer",
+            "Expliquer le changement apporté par l'Académie",
+            "Distinguer vigilance et défiance"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "chroniques_t1_transmission",
+          "nom": "Le sacrifice et la transmission",
+          "desc": "La mort du Deuxième Hokage et l'héritage des deux frères.",
+          "type": "connaissance",
+          "etapes": [
+            "Raconter le sacrifice",
+            "Nommer Hikamatsu Nara",
+            "Conclure sur la raison d’être de l’Académie"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
       "id": "reglement_interieur",
       "titre": "Règlement Intérieur de l'Académie",
       "cat": "theorique",
@@ -1005,6 +1069,199 @@
       ]
     },
     {
+      "id": "arsenal_t1",
+      "titre": "L'Arsenal du Shinobi — Tome I",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "Armes de lancer, lames et outils tactiques : taille, usage et limites de l'équipement du shinobi.",
+      "techs": [
+        {
+          "id": "arsenal_t1_lancer",
+          "nom": "Les armes de lancer",
+          "desc": "Kunai, shuriken, Fuma Shuriken et senbon.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter le kunai et son usage tactique",
+            "Expliquer le rythme avec le shuriken",
+            "Donner les limites du Fuma Shuriken",
+            "Montrer la précision des senbon"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "arsenal_t1_lames",
+          "nom": "Les lames",
+          "desc": "Katana et lames courtes, la question de la distance.",
+          "type": "taijutsu",
+          "etapes": [
+            "Présenter le katana et le Kenjutsu",
+            "Présenter les lames courtes",
+            "Faire sentir la distance"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "arsenal_t1_outils",
+          "nom": "Les outils tactiques",
+          "desc": "Parchemin explosif, bombe fumigène, makibishi et clochettes.",
+          "type": "tactique",
+          "etapes": [
+            "Rappeler la prudence avec le sceau",
+            "Choisir lieu et moment pour la fumée",
+            "Poser makibishi et clochettes",
+            "Composer un piège combiné"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
+      "id": "arts_ninja_t1",
+      "titre": "Les Arts Ninja — Tome I",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "Ninjutsu, Genjutsu, Taijutsu : trois manières d'atteindre son but, et savoir choisir le bon art.",
+      "techs": [
+        {
+          "id": "arts_ninja_t1_ninjutsu",
+          "nom": "Le Ninjutsu",
+          "desc": "Du Ninshû au Ninjutsu, mudrā et niveaux de maîtrise.",
+          "type": "ninjutsu",
+          "etapes": [
+            "Présenter le Ninshû",
+            "Expliquer l'effet réel et les mudrā",
+            "Image de l'argile"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "arts_ninja_t1_genjutsu",
+          "nom": "Le Genjutsu",
+          "desc": "Agir sur la perception grâce à l'Inton.",
+          "type": "connaissance",
+          "etapes": [
+            "Le mur et le pont illusoires",
+            "Voies de transmission",
+            "Limites de l'art"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "arts_ninja_t1_taijutsu",
+          "nom": "Le Taijutsu",
+          "desc": "Le corps comme arme maîtrisée.",
+          "type": "taijutsu",
+          "etapes": [
+            "Au-delà de la force",
+            "Immédiateté",
+            "Prix du travail"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "arts_ninja_t1_choix",
+          "nom": "Pierre, papier, shinobi",
+          "desc": "Débat : quel art pour quelle situation.",
+          "type": "tactique",
+          "etapes": [
+            "Désigner les défenseurs de chaque art",
+            "Traiter les quatre situations",
+            "Question finale"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
+      "id": "arts_ninja_t2",
+      "titre": "Les Arts Ninja — Tome II",
+      "cat": "theorique",
+      "mod": "Combat",
+      "rang": "Genin Confirmé",
+      "cible": "Genin Confirmé+",
+      "auteur": "Yaïko Okira",
+      "desc": "Bukijutsu, Kenjutsu, Shurikenjutsu, Nintaijutsu : posséder une arme n'est pas maîtriser un art.",
+      "techs": [
+        {
+          "id": "arts_ninja_t2_bukijutsu",
+          "nom": "Le Bukijutsu",
+          "desc": "Qualités, défauts et usages des armes.",
+          "type": "connaissance",
+          "etapes": [
+            "Définir l'art",
+            "Comparer portée, vitesse, puissance",
+            "Armes et chakra"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "arts_ninja_t2_kenjutsu",
+          "nom": "Le Kenjutsu",
+          "desc": "Le sabre et ses six fondements.",
+          "type": "connaissance",
+          "etapes": [
+            "Les lames",
+            "Les six fondements",
+            "Avec ou sans chakra"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "arts_ninja_t2_shurikenjutsu",
+          "nom": "Le Shurikenjutsu",
+          "desc": "Trajectoire et réaction provoquée.",
+          "type": "tactique",
+          "etapes": [
+            "Précision, trajectoire, timing",
+            "Contrôler plutôt que toucher",
+            "Techniques avancées"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "arts_ninja_t2_nintaijutsu",
+          "nom": "Le Nintaijutsu",
+          "desc": "Le chakra intégré au mouvement.",
+          "type": "chakra",
+          "etapes": [
+            "Différence avec le Taijutsu",
+            "Synchronisation et risques"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "arts_ninja_t2_situations",
+          "nom": "Mises en situation",
+          "desc": "Compromis, duels et contrôle de l'adversaire.",
+          "type": "tactique",
+          "etapes": [
+            "Trouver l'arme",
+            "Duel des contraintes",
+            "Contrôler l'adversaire à deux"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        }
+      ]
+    },
+    {
       "id": "kenjutsu_cours",
       "titre": "Kenjutsu — Initiation",
       "cat": "theorique",
@@ -1487,6 +1744,70 @@
       ]
     },
     {
+      "id": "specialisations_t1",
+      "titre": "Les Spécialisations du Shinobi — Tome I",
+      "cat": "theorique",
+      "mod": "Spécialisation",
+      "rang": "Genin Confirmé",
+      "cible": "Genin Confirmé+",
+      "auteur": "Yaïko Okira",
+      "desc": "Traqueur, Ravageur, Guérisseur, Rempart : forces, limites et complémentarité, puis mise en escouade.",
+      "techs": [
+        {
+          "id": "specialisations_t1_offensifs",
+          "nom": "Traqueur et Ravageur",
+          "desc": "Deux offensives aux méthodes différentes.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter le Traqueur",
+            "Présenter le Ravageur",
+            "Comparer leurs méthodes"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "specialisations_t1_soutiens",
+          "nom": "Guérisseur et Rempart",
+          "desc": "Soigner les blessures ou les empêcher.",
+          "type": "connaissance",
+          "etapes": [
+            "Présenter le Guérisseur",
+            "Présenter le Rempart",
+            "Montrer leur complémentarité"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "specialisations_t1_composer",
+          "nom": "Composer une escouade",
+          "desc": "Adapter quatre places à une mission.",
+          "type": "tactique",
+          "etapes": [
+            "Composer pour les trois missions",
+            "Justifier chaque choix",
+            "Débattre du choix impossible"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "specialisations_t1_piliers",
+          "nom": "Les quatre piliers",
+          "desc": "Exercice en trois manches, un rôle par shinobi.",
+          "type": "tactique",
+          "etapes": [
+            "Manche avec un rôle absent",
+            "Manche en escouade complète",
+            "Échange des rôles et débriefing"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        }
+      ]
+    },
+    {
       "id": "bourrasque",
       "titre": "La Bourrasque Ardente",
       "cat": "pratique",
@@ -1693,6 +2014,134 @@
       ]
     },
     {
+      "id": "art_commandement",
+      "titre": "L'Art du Commandement",
+      "cat": "pratique",
+      "mod": "Tactique",
+      "rang": "Genin Confirmé",
+      "cible": "Genin Confirmé+",
+      "auteur": "Yaïko Okira",
+      "desc": "Les cinq piliers du commandement, éprouvés par des exercices où chacun prend tour à tour la place du chef.",
+      "techs": [
+        {
+          "id": "art_commandement_chef",
+          "nom": "Le chef et ses consignes",
+          "desc": "Qualités du chef, connaissance de l'escouade et consigne claire.",
+          "type": "connaissance",
+          "etapes": [
+            "Distinguer puissance et commandement",
+            "Poser les quatre questions d'une consigne",
+            "Jouer les deux manches du chef aveugle"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "art_commandement_roles",
+          "nom": "Écouter et déléguer",
+          "desc": "Les cinq fonctions de l'escouade et leur répartition.",
+          "type": "tactique",
+          "etapes": [
+            "Interroger ses camarades",
+            "Répartir les rôles",
+            "Présenter son organisation"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "art_commandement_imprevus",
+          "nom": "Une mission qui tourne mal",
+          "desc": "Escorte du marchand jusqu'à Tanzaku et quatre imprévus.",
+          "type": "tactique",
+          "etapes": [
+            "Organiser en une minute",
+            "Gérer les quatre imprévus",
+            "Débriefer chef et membres"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "art_commandement_defi",
+          "nom": "Le défi des commandants",
+          "desc": "Affrontement d'escouades autour d'un objectif, avec passation de commandement.",
+          "type": "tactique",
+          "etapes": [
+            "Énoncer les règles",
+            "Annoncer les événements",
+            "Assumer et débriefer"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        }
+      ]
+    },
+    {
+      "id": "jeux_influence",
+      "titre": "Les Jeux d'Influence",
+      "cat": "pratique",
+      "mod": "Tactique",
+      "rang": "Genin Confirmé",
+      "cible": "Genin Confirmé+",
+      "auteur": "Yaïko Okira",
+      "desc": "Convaincre, négocier, arbitrer : débats, marché d'alliances et conflits à résoudre par la parole.",
+      "techs": [
+        {
+          "id": "jeux_influence_principes",
+          "nom": "Les règles du négociateur",
+          "desc": "Comprendre, distinguer position et intérêt, préserver la confiance.",
+          "type": "connaissance",
+          "etapes": [
+            "Distinguer fait, promesse, supposition",
+            "Chercher l'intérêt derrière la position",
+            "Peser le prix d'un mensonge"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "jeux_influence_debat",
+          "nom": "L'impossible débat",
+          "desc": "Défendre une opinion imposée en trente secondes.",
+          "type": "tactique",
+          "etapes": [
+            "Tirer un sujet",
+            "Argumenter et répondre",
+            "Faire voter la classe"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "jeux_influence_marche",
+          "nom": "Le marché des alliances",
+          "desc": "Trois organisations interdépendantes aux secrets cachés.",
+          "type": "tactique",
+          "etapes": [
+            "Remettre les fiches en secret",
+            "Négocier puis lancer le rebondissement",
+            "Débriefer"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        },
+        {
+          "id": "jeux_influence_conflit",
+          "nom": "Le conflit des shinobis",
+          "desc": "Un scénario de médiation avec rôles et révélation.",
+          "type": "tactique",
+          "etapes": [
+            "Distribuer les rôles",
+            "Annoncer la révélation",
+            "Recueillir la décision et débriefer"
+          ],
+          "mudras": [],
+          "rang": "Genin Confirmé"
+        }
+      ]
+    },
+    {
       "id": "capture_drapeau",
       "titre": "Capture de Drapeau",
       "cat": "pratique",
@@ -1725,6 +2174,73 @@
             "Coordination offensive",
             "Priorités en temps réel",
             "Débriefing entre manches"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        }
+      ]
+    },
+    {
+      "id": "simulation_bataille",
+      "titre": "Simulation de bataille",
+      "cat": "pratique",
+      "mod": "Tactique",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "Cohésion, communication et objectif, puis capture de shinobis et grande bataille sur le terrain.",
+      "techs": [
+        {
+          "id": "simulation_bataille_principes",
+          "nom": "Les quatre principes",
+          "desc": "Cohésion, communication, complémentarité, respect de l’objectif.",
+          "type": "tactique",
+          "etapes": [
+            "Opposer duel et bataille",
+            "Donner les messages utiles",
+            "Répartir les rôles",
+            "Rappeler que l’objectif prime"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "simulation_bataille_capture",
+          "nom": "Capture de shinobis",
+          "desc": "Deux équipes capturent, protègent et libèrent.",
+          "type": "tactique",
+          "etapes": [
+            "Échauffer les élèves",
+            "Former les équipes et désigner les capitaines",
+            "Énoncer les règles et la sécurité",
+            "Première manche et retour",
+            "Deuxième manche : capitaine en danger"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "simulation_bataille_bataille",
+          "nom": "La grande bataille",
+          "desc": "Guerre des escouades puis chacun pour soi.",
+          "type": "taijutsu",
+          "etapes": [
+            "Laisser un temps de préparation",
+            "Mener la guerre des escouades",
+            "Mener le chacun pour soi"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "simulation_bataille_bilan",
+          "nom": "Le retour sur le terrain",
+          "desc": "Analyser réussites, erreurs et progrès.",
+          "type": "connaissance",
+          "etapes": [
+            "Faire nommer les difficultés",
+            "Relever les erreurs de communication",
+            "Conclure sur le progrès de chacun"
           ],
           "mudras": [],
           "rang": "Genin"
@@ -2553,6 +3069,80 @@
           ],
           "mudras": [],
           "rang": "Apprenti Genin"
+        }
+      ]
+    },
+    {
+      "id": "monde_t1",
+      "titre": "À la découverte du monde shinobi — Tome I",
+      "cat": "theorique",
+      "mod": "Terrain",
+      "rang": "Genin",
+      "cible": "Genin+",
+      "auteur": "Yaïko Okira",
+      "desc": "Le Pays du Feu au-delà des murailles : Tanzaku, la Vallée de la Fin, le Temple du Feu et la Forêt interdite.",
+      "techs": [
+        {
+          "id": "monde_t1_pays",
+          "nom": "Le Pays du Feu et Tanzaku",
+          "desc": "Le territoire, le village des rizières et son serment.",
+          "type": "connaissance",
+          "etapes": [
+            "Konoha et le Pays du Feu",
+            "Le siège de Tanzaku",
+            "Le Serment"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "monde_t1_vallee",
+          "nom": "La Vallée de la Fin",
+          "desc": "Lire un monument et ses leçons.",
+          "type": "connaissance",
+          "etapes": [
+            "Les deux statues",
+            "Les trois questions"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "monde_t1_temple",
+          "nom": "Le Temple du Feu",
+          "desc": "L'équilibre du corps et de l'esprit.",
+          "type": "connaissance",
+          "etapes": [
+            "Les moines et leur philosophie",
+            "Épreuve du moine"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "monde_t1_foret",
+          "nom": "La Forêt interdite",
+          "desc": "Stratégie de Tobirama et Moisson Rouge.",
+          "type": "tactique",
+          "etapes": [
+            "Le territoire",
+            "L'erreur de Konoha",
+            "Les secrets de la forêt"
+          ],
+          "mudras": [],
+          "rang": "Genin"
+        },
+        {
+          "id": "monde_t1_conseil",
+          "nom": "Le Conseil de Tanzaku",
+          "desc": "Débat : s'unir ou préserver ses intérêts.",
+          "type": "tactique",
+          "etapes": [
+            "Répartir les rôles",
+            "Rendre une décision commune"
+          ],
+          "mudras": [],
+          "rang": "Genin"
         }
       ]
     },
